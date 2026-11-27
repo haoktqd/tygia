@@ -319,12 +319,16 @@
 
 
         function downloadForecastsXlsx() {
+            const headers = ['date', 'spot_base', 'data_type', 'market'];
             const itemRows = [];
             Object.entries(rawData.charts || {}).forEach(([mkt, rows]) => {
                 rows.forEach(row => {
-                    const item = { ...row };
-                    item.market = mkt;
-                    itemRows.push(item);
+                    itemRows.push({
+                        date: row.date ?? row.Date ?? '',
+                        spot_base: row.spot_base ?? '',
+                        data_type: row.data_type ?? '',
+                        market: mkt
+                    });
                 });
             });
             if (!itemRows.length) {
@@ -332,7 +336,6 @@
                 return;
             }
 
-            const headers = Array.from(new Set(itemRows.flatMap(r => Object.keys(r))));
             const worksheet = XLSX.utils.json_to_sheet(itemRows, { header: headers });
             const workbook = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(workbook, worksheet, 'Forecasts');
