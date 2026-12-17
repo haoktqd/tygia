@@ -724,10 +724,11 @@
             tbody.innerHTML = filteredRows.map(r => {
                 const isForecast = r.type === 'Forecast';
                 const badge = isForecast
-                    ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold text-white" style="background:var(--brand)">DB</span>`
-                    : `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-zinc-100 text-zinc-600 border border-zinc-200">TT</span>`;
+                    ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-zinc-100 text-zinc-600 border border-zinc-200">DB</span>`
+                    : `<span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-zinc-100 text-zinc-600 border border-zinc-200">TT</span>`;
+                const isLatestActual = latestActual && r.date === latestActual.date;
                 return `
-                    <tr class="h-6 hover:bg-zinc-50 transition-colors">
+                    <tr class="h-6 ${isLatestActual ? 'font-bold bg-zinc-50' : ''} hover:bg-zinc-50 transition-colors">
                         <td class="py-0 px-2 font-mono text-[10px] text-zinc-600 whitespace-nowrap">${r.date}</td>
                         <td class="py-0 px-1 text-center">${badge}</td>
                         <td class="py-0 px-2 text-right font-bold text-black text-[11px] whitespace-nowrap">${isNaN(amount) ? '-' : formatSmartNumber(r.converted)}</td>
