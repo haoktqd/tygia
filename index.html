@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8">
@@ -112,14 +112,14 @@
     </style>
 </head>
 
-<body class="p-4 md:p-8 bg-white">
+<body class="p-4 md:p-6 bg-white">
 
     <!-- Floating action container -->
     <div
         class="fixed top-4 right-4 z-50 flex items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-xl border border-zinc-200 shadow-lg">
         <button id="btn-download-forecasts"
             class="text-white font-semibold text-xs py-2 px-4 rounded-lg shadow-sm transition-all flex items-center gap-1.5 hover:opacity-90"
-            style="background:var(--brand)"
+            style="background:var(--brand)">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
@@ -128,170 +128,262 @@
         </button>
     </div>
 
-    <div class="max-w-7xl mx-auto space-y-8">
+    <!-- Layout Wrapper: Nội dung chính (trái) + Công cụ chuyển đổi tỷ giá chéo (phải) -->
+    <div class="max-w-[1640px] mx-auto flex flex-col xl:flex-row gap-6 items-start">
 
-        <!-- Premium Header Area -->
-        <header
-            class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-zinc-200 pb-6 gap-4">
-            <div>
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-1.5 text-zinc-500">
-                    <span class="flex h-2 w-2 rounded-full animate-pulse" style="background:var(--brand)"></span>
-                    Live Intelligence Platform
-                </div>
-                <h1 class="text-3xl font-extrabold text-black tracking-tight md:text-4xl">
-                    HỆ THỐNG DỰ BÁO <span style="color:var(--brand)">TỶ GIÁ</span>
-                </h1>
-                <p class="text-zinc-500 font-medium text-sm mt-1">Chiến lược định lượng & Phân tích chuyên sâu</p>
-            </div>
-            <div
-                class="text-xs font-mono text-zinc-500 bg-white px-4 py-3 rounded-xl border border-zinc-200 shadow-sm flex items-center gap-4">
-                <div><span class="text-zinc-400 font-sans">VERSION:</span> v1.0</div>
-                <div class="h-4 w-px bg-zinc-200"></div>
-                <div><span class="text-zinc-400 font-sans">OWNER:</span> VTG</div>
-            </div>
-        </header>
+        <!-- MAIN CONTENT (LEFT) -->
+        <div class="flex-1 min-w-0 w-full space-y-8">
 
-        <!-- Dynamic Control & Filter Toolbar -->
-        <div
-            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-zinc-200 rounded-2xl p-4 shadow-sm">
-            <div class="flex items-center gap-3">
-                <div class="p-2 bg-zinc-50 rounded-lg text-zinc-500 border border-zinc-100">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
-                        </path>
-                    </svg>
-                </div>
+            <!-- Premium Header Area -->
+            <header
+                class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-zinc-200 pb-6 gap-4">
                 <div>
-                    <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Chế độ xem bảng</span>
-                    <span class="text-sm font-semibold text-zinc-700">So sánh biến động tỷ giá</span>
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-1.5 text-zinc-500">
+                        <span class="flex h-2 w-2 rounded-full animate-pulse" style="background:var(--brand)"></span>
+                        Live Intelligence Platform
+                    </div>
+                    <h1 class="text-3xl font-extrabold text-black tracking-tight md:text-4xl">
+                        HỆ THỐNG DỰ BÁO <span style="color:var(--brand)">TỶ GIÁ</span>
+                    </h1>
+                    <p class="text-zinc-500 font-medium text-sm mt-1">Chiến lược định lượng & Phân tích chuyên sâu</p>
                 </div>
-            </div>
-            <div class="flex bg-zinc-100 p-1 rounded-xl border border-zinc-200 self-start sm:self-center">
-                <button id="btn-vs-plan"
-                    class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
-                    So với Kế hoạch
-                </button>
-                <button id="btn-vs-current"
-                    class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-300 transition-all">
-                    So với hiện tại
-                </button>
-                <button id="btn-vs-lm"
-                    class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
-                    So với cuối tháng trước
-                </button>
-                <button id="btn-vs-eoy"
-                    class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
-                    So với cuối năm trước (YTD)
-                </button>
-            </div>
-        </div>
+                <div
+                    class="text-xs font-mono text-zinc-500 bg-white px-4 py-3 rounded-xl border border-zinc-200 shadow-sm flex items-center gap-4">
+                    <div><span class="text-zinc-400 font-sans">VERSION:</span> v1.0</div>
+                    <div class="h-4 w-px bg-zinc-200"></div>
+                    <div><span class="text-zinc-400 font-sans">OWNER:</span> VTG</div>
+                </div>
+            </header>
 
-        <!-- Executive Summary Section -->
-        <section class="card overflow-hidden">
-            <div class="p-5 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/50">
+            <!-- Dynamic Control & Filter Toolbar -->
+            <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-zinc-200 rounded-2xl p-4 shadow-sm">
                 <div class="flex items-center gap-3">
-                    <div class="w-3 h-3 rounded-full bg-black"></div>
-                    <h2 class="text-base font-bold text-black tracking-tight">
-                        Bảng Tổng Hợp Dự Báo — <span id="summary-mode-label" class="font-extrabold" style="color:var(--brand)">So với hiện
-                            tại</span>
-                    </h2>
+                    <div class="p-2 bg-zinc-50 rounded-lg text-zinc-500 border border-zinc-100">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Chế độ xem bảng</span>
+                        <span class="text-sm font-semibold text-zinc-700">So sánh biến động tỷ giá</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap bg-zinc-100 p-1 rounded-xl border border-zinc-200 self-start sm:self-center">
+                    <button id="btn-vs-plan"
+                        class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
+                        So với Kế hoạch
+                    </button>
+                    <button id="btn-vs-current"
+                        class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-300 transition-all">
+                        So với hiện tại
+                    </button>
+                    <button id="btn-vs-lm"
+                        class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
+                        So với cuối tháng trước
+                    </button>
+                    <button id="btn-vs-eoy"
+                        class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
+                        So với cuối năm trước (YTD)
+                    </button>
                 </div>
             </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead class="table-header">
-                        <tr id="summary-header-row">
-                            <th class="py-3 px-5 text-xs font-bold">Mã tỷ giá</th>
-                            <th class="py-3 px-5 text-xs font-bold">Quốc gia</th>
-                            <th id="col-eoy-spot" class="py-3 px-4 text-center text-xs font-bold">Cuối năm trước</th>
-                            <th id="col-lm-spot" class="py-3 px-4 text-center text-xs font-bold">Cuối tháng trước</th>
-                            <th id="col-current-spot" class="py-3 px-4 text-center text-xs font-bold">Hiện tại</th>
-                        </tr>
-                    </thead>
-                    <tbody id="summary-body" class="divide-y divide-zinc-100 text-sm font-medium text-zinc-700">
-                    </tbody>
-                </table>
-            </div>
-        </section>
 
-        <!-- Global Comparison Chart Section -->
-        <section class="card overflow-hidden">
-            <div class="p-5 border-b border-zinc-100 bg-zinc-50/50 flex items-center justify-between">
-                <div class="flex items-center gap-2">
+            <!-- Executive Summary Section -->
+            <section class="card overflow-hidden">
+                <div class="p-5 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/50">
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-black"></div>
+                        <h2 class="text-base font-bold text-black tracking-tight">
+                            Bảng Tổng Hợp Dự Báo — <span id="summary-mode-label" class="font-extrabold" style="color:var(--brand)">So với hiện
+                                tại</span>
+                        </h2>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="table-header">
+                            <tr id="summary-header-row">
+                                <th class="py-3 px-5 text-xs font-bold">Mã tỷ giá</th>
+                                <th class="py-3 px-5 text-xs font-bold">Quốc gia</th>
+                                <th id="col-eoy-spot" class="py-3 px-4 text-center text-xs font-bold">Cuối năm trước</th>
+                                <th id="col-lm-spot" class="py-3 px-4 text-center text-xs font-bold">Cuối tháng trước</th>
+                                <th id="col-current-spot" class="py-3 px-4 text-center text-xs font-bold">Hiện tại</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-body" class="divide-y divide-zinc-100 text-sm font-medium text-zinc-700">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Global Comparison Chart Section -->
+            <section class="card overflow-hidden">
+                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                        <h3 class="text-base font-bold text-zinc-800">Biểu đồ so sánh biến động qua các quý (%)</h3>
+                    </div>
+                </div>
+                <div class="p-5 bg-white">
+                    <div id="comparison-chart" style="height: 400px; width: 100%; min-width: 100%;"></div>
+                </div>
+            </section>
+
+            <!-- Executive Briefs Grid -->
+            <section class="space-y-4">
+                <div class="flex items-center gap-2 px-1">
+                    <h3 class="text-lg font-bold text-zinc-800">Báo cáo & Nhận định chiến lược theo thị trường</h3>
+                </div>
+                <div id="briefs-container" class="grid grid-cols-1 gap-6"></div>
+            </section>
+
+            <!-- World Market Events -->
+            <section class="card overflow-hidden">
+                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50 flex items-center gap-2">
                     <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
                         </path>
                     </svg>
-                    <h3 class="text-base font-bold text-zinc-800">Biểu đồ so sánh biến động qua các quý (%)</h3>
+                    <h3 class="text-base font-bold text-zinc-800">Sự kiện kinh tế & Tác động dòng tiền thế giới</h3>
+                </div>
+                <div id="world-news" class="p-5 divide-y divide-zinc-100 overflow-y-auto max-h-[500px] bg-white"></div>
+            </section>
+
+            <!-- Scorecard Verification -->
+            <section class="card overflow-hidden">
+                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50">
+                    <h2 class="text-base font-bold text-zinc-800">Kiểm định mô hình dự báo (Model Backtesting Scorecard)
+                    </h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="table-header">
+                            <tr>
+                                <th class="py-3 px-6 text-xs">Thị trường</th>
+                                <th class="py-3 px-6 text-xs">MAE có trọng số (Model)</th>
+                                <th class="py-3 px-6 text-xs">MAE ngẫu nhiên (Random Walk)</th>
+                                <th class="py-3 px-6 text-xs">Mức độ cải thiện (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scorecard-body" class="divide-y divide-zinc-100 text-zinc-600 font-medium">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Expert Reference -->
+            <section class="card overflow-hidden">
+                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50">
+                    <h2 class="text-base font-bold text-zinc-800">Tham chiếu dữ liệu vĩ mô chuyên gia</h2>
+                </div>
+                <div id="expert-container" class="p-6 divide-y divide-zinc-200 bg-white">
+                    <!-- Filled by JS -->
+                </div>
+            </section>
+
+            <!-- Modern Clean Footer -->
+            <footer class="text-center text-zinc-400 text-xs font-medium py-12 border-t border-zinc-200">
+                &copy; VTG FX Intelligence.
+            </footer>
+        </div>
+
+        <!-- RIGHT SIDEBAR: CROSS-RATE CONVERTER -->
+        <aside class="w-full xl:w-[370px] shrink-0 xl:sticky xl:top-16 space-y-4">
+            <div class="card overflow-hidden flex flex-col max-h-[calc(100vh-5rem)]">
+                <!-- Header -->
+                <div class="p-4 border-b border-zinc-100 bg-zinc-50/60">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-black tracking-tight flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full" style="background:var(--brand)"></span>
+                            CHUYỂN ĐỔI TỶ GIÁ CHÉO
+                        </h3>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-zinc-200 text-zinc-500">
+                            Cross-FX
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-zinc-500 mt-1">Quy đổi quá khứ, hiện tại & dự báo theo dữ liệu USD gốc</p>
+                </div>
+
+                <!-- Controls -->
+                <div class="p-4 space-y-3 border-b border-zinc-100 bg-white">
+                    <div>
+                        <label for="conv-amount" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Số tiền cần đổi</label>
+                        <input id="conv-amount" type="number" min="0" step="any" value="1000"
+                            class="w-full px-3 py-2 text-sm font-bold text-black bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                            placeholder="Nhập số tiền...">
+                    </div>
+
+                    <div class="grid grid-cols-[1fr_auto_1fr] gap-2 items-end">
+                        <div>
+                            <label for="conv-from" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Từ</label>
+                            <select id="conv-from"
+                                class="w-full px-2.5 py-2 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:border-black">
+                            </select>
+                        </div>
+
+                        <button id="conv-swap" title="Đảo chiều tiền tệ"
+                            class="p-2 mb-0.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-600 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                            </svg>
+                        </button>
+
+                        <div>
+                            <label for="conv-to" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Sang</label>
+                            <select id="conv-to"
+                                class="w-full px-2.5 py-2 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:border-black">
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Highlighted Current Result -->
+                    <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                            <span>Hiện tại mới nhất</span>
+                            <span id="conv-latest-date">-</span>
+                        </div>
+                        <div id="conv-latest-result" class="text-lg font-extrabold text-black mt-0.5 truncate">-</div>
+                        <div id="conv-latest-rate" class="text-[11px] font-medium text-zinc-500 mt-0.5">1 - = - -</div>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-[11px] font-semibold">
+                        <button data-filter="all" class="conv-filter-btn flex-1 py-1.5 rounded-md bg-white text-black shadow-xs font-bold transition-all">Tất cả</button>
+                        <button data-filter="actual" class="conv-filter-btn flex-1 py-1.5 rounded-md text-zinc-500 hover:text-black transition-all">Quá khứ</button>
+                        <button data-filter="forecast" class="conv-filter-btn flex-1 py-1.5 rounded-md text-zinc-500 hover:text-black transition-all">Dự báo</button>
+                    </div>
+                </div>
+
+                <!-- Timeline List -->
+                <div class="flex-1 overflow-y-auto bg-white min-h-[220px]">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="table-header sticky top-0 z-10">
+                            <tr>
+                                <th class="py-2 px-3">Ngày</th>
+                                <th class="py-2 px-2 text-center">Loại</th>
+                                <th class="py-2 px-3 text-right">Quy đổi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="conv-table-body" class="divide-y divide-zinc-100 font-medium text-zinc-700">
+                            <tr>
+                                <td colspan="3" class="py-8 text-center text-zinc-400 italic">Đang tải dữ liệu tỷ giá...</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-            <div class="p-5 bg-white">
-                <div id="comparison-chart" style="height: 400px; width: 100%; min-width: 100%;"></div>
-            </div>
-        </section>
+        </aside>
 
-        <!-- Executive Briefs Grid -->
-        <section class="space-y-4">
-            <div class="flex items-center gap-2 px-1">
-                <h3 class="text-lg font-bold text-zinc-800">Báo cáo & Nhận định chiến lược theo thị trường</h3>
-            </div>
-            <div id="briefs-container" class="grid grid-cols-1 gap-6"></div>
-        </section>
-
-        <!-- World Market Events -->
-        <section class="card overflow-hidden">
-            <div class="p-5 border-b border-zinc-100 bg-zinc-50/50 flex items-center gap-2">
-                <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
-                    </path>
-                </svg>
-                <h3 class="text-base font-bold text-zinc-800">Sự kiện kinh tế & Tác động dòng tiền thế giới</h3>
-            </div>
-            <div id="world-news" class="p-5 divide-y divide-zinc-100 overflow-y-auto max-h-[500px] bg-white"></div>
-        </section>
-
-        <!-- Scorecard Verification -->
-        <section class="card overflow-hidden">
-            <div class="p-5 border-b border-zinc-100 bg-zinc-50/50">
-                <h2 class="text-base font-bold text-zinc-800">Kiểm định mô hình dự báo (Model Backtesting Scorecard)
-                </h2>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm border-collapse">
-                    <thead class="table-header">
-                        <tr>
-                            <th class="py-3 px-6 text-xs">Thị trường</th>
-                            <th class="py-3 px-6 text-xs">MAE có trọng số (Model)</th>
-                            <th class="py-3 px-6 text-xs">MAE ngẫu nhiên (Random Walk)</th>
-                            <th class="py-3 px-6 text-xs">Mức độ cải thiện (%)</th>
-                        </tr>
-                    </thead>
-                    <tbody id="scorecard-body" class="divide-y divide-zinc-100 text-zinc-600 font-medium">
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Expert Reference -->
-        <section class="card overflow-hidden">
-            <div class="p-5 border-b border-zinc-100 bg-zinc-50/50">
-                <h2 class="text-base font-bold text-zinc-800">Tham chiếu dữ liệu vĩ mô chuyên gia</h2>
-            </div>
-            <div id="expert-container" class="p-6 divide-y divide-zinc-200 bg-white">
-                <!-- Filled by JS -->
-            </div>
-        </section>
-
-        <!-- Modern Clean Footer -->
-        <footer class="text-center text-zinc-400 text-xs font-medium py-12 border-t border-zinc-200">
-            &copy; VTG FX Intelligence.
-        </footer>
     </div>
-
-
 
     <script>
         const SPREADSHEET_BASE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSsu760_gHWmPKQawCwwSezlYZINerz79dTm16J1WsVJV5EIgSoU-v0oFiYEKJ5UslKPuqs2VLMGvrN/pub?gid=";
@@ -325,7 +417,7 @@
             risk_analysis: [], charts: {}, plan: {}
         };
         let chartModes = {}; // track display mode per chartId
-
+        let convFilterMode = 'all';
 
         function downloadForecastsXlsx() {
             const headers = ['date', 'spot_base', 'data_type', 'market'];
@@ -376,7 +468,169 @@
             fetchAllData();
             const btnDownload = document.getElementById('btn-download-forecasts');
             if (btnDownload) btnDownload.addEventListener('click', downloadForecastsXlsx);
+            setupConverterEvents();
         });
+
+        function setupConverterEvents() {
+            const amountEl = document.getElementById('conv-amount');
+            const fromEl = document.getElementById('conv-from');
+            const toEl = document.getElementById('conv-to');
+            const swapEl = document.getElementById('conv-swap');
+
+            if (amountEl) amountEl.addEventListener('input', updateCrossConverter);
+            if (fromEl) fromEl.addEventListener('change', updateCrossConverter);
+            if (toEl) toEl.addEventListener('change', updateCrossConverter);
+            if (swapEl) {
+                swapEl.addEventListener('click', () => {
+                    const tmp = fromEl.value;
+                    fromEl.value = toEl.value;
+                    toEl.value = tmp;
+                    updateCrossConverter();
+                });
+            }
+
+            document.querySelectorAll('.conv-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    convFilterMode = btn.dataset.filter;
+                    document.querySelectorAll('.conv-filter-btn').forEach(b => {
+                        b.className = b === btn
+                            ? 'conv-filter-btn flex-1 py-1.5 rounded-md bg-white text-black shadow-xs font-bold transition-all'
+                            : 'conv-filter-btn flex-1 py-1.5 rounded-md text-zinc-500 hover:text-black transition-all';
+                    });
+                    updateCrossConverter();
+                });
+            });
+        }
+
+        function initCrossConverter() {
+            const fromEl = document.getElementById('conv-from');
+            const toEl = document.getElementById('conv-to');
+            if (!fromEl || !toEl) return;
+
+            const mkts = Object.keys(rawData.charts || {}).sort();
+            const currencies = ['USD', ...mkts.filter(m => m !== 'USD')];
+
+            const currentFrom = fromEl.value;
+            const currentTo = toEl.value;
+
+            fromEl.innerHTML = currencies.map(c => `<option value="${c}">${c}</option>`).join('');
+            toEl.innerHTML = currencies.map(c => `<option value="${c}">${c}</option>`).join('');
+
+            fromEl.value = currencies.includes(currentFrom) ? currentFrom : (currencies.includes('VND') ? 'VND' : currencies[0]);
+            toEl.value = currencies.includes(currentTo) ? currentTo : (currencies.includes('MMK') ? 'MMK' : (currencies[1] || currencies[0]));
+
+            updateCrossConverter();
+        }
+
+        function formatSmartNumber(val) {
+            if (val === null || val === undefined || isNaN(val)) return '-';
+            const abs = Math.abs(val);
+            if (abs === 0) return '0';
+            if (abs < 0.01) return val.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+            if (abs < 1) return val.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+            return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function updateCrossConverter() {
+            const tbody = document.getElementById('conv-table-body');
+            const amountEl = document.getElementById('conv-amount');
+            const fromEl = document.getElementById('conv-from');
+            const toEl = document.getElementById('conv-to');
+            const latestDateEl = document.getElementById('conv-latest-date');
+            const latestResultEl = document.getElementById('conv-latest-result');
+            const latestRateEl = document.getElementById('conv-latest-rate');
+
+            if (!tbody || !fromEl || !toEl || !amountEl) return;
+
+            const amount = parseFloat(amountEl.value);
+            const from = fromEl.value;
+            const to = toEl.value;
+
+            if (!from || !to) return;
+
+            const charts = rawData.charts || {};
+            const buildMap = (code) => {
+                const map = {};
+                if (code === 'USD') return map;
+                (charts[code] || []).forEach(r => {
+                    const d = String(r.date || r.Date || '').trim();
+                    const v = parseFloat(r.spot_base);
+                    if (d && !isNaN(v) && v > 0) {
+                        const dt = String(r.data_type || '').toLowerCase() === 'forecast' ? 'Forecast' : 'Actual';
+                        map[d] = { val: v, type: dt };
+                    }
+                });
+                return map;
+            };
+
+            const fromMap = buildMap(from);
+            const toMap = buildMap(to);
+
+            let datesSet = new Set();
+            if (from === 'USD' && to === 'USD') {
+                const anyMkt = Object.keys(charts)[0];
+                if (anyMkt) (charts[anyMkt] || []).forEach(r => datesSet.add(String(r.date || r.Date || '').trim()));
+            } else if (from === 'USD') {
+                Object.keys(toMap).forEach(d => datesSet.add(d));
+            } else if (to === 'USD') {
+                Object.keys(fromMap).forEach(d => datesSet.add(d));
+            } else {
+                Object.keys(fromMap).forEach(d => { if (toMap[d]) datesSet.add(d); });
+            }
+
+            const rows = Array.from(datesSet)
+                .filter(Boolean)
+                .map(d => {
+                    const fVal = from === 'USD' ? 1 : fromMap[d]?.val;
+                    const tVal = to === 'USD' ? 1 : toMap[d]?.val;
+                    const type = (from === 'USD' ? toMap[d]?.type : fromMap[d]?.type) || 'Actual';
+                    const crossRate = (fVal && tVal) ? (tVal / fVal) : NaN;
+                    const converted = (!isNaN(amount) && !isNaN(crossRate)) ? amount * crossRate : NaN;
+                    return { date: d, ts: new Date(d).getTime() || 0, type, crossRate, converted };
+                })
+                .filter(r => !isNaN(r.crossRate))
+                .sort((a, b) => b.ts - a.ts);
+
+            // Highlight latest actual row (or first available)
+            const latestActual = rows.find(r => r.type === 'Actual') || rows[0];
+            if (latestActual) {
+                latestDateEl.textContent = latestActual.date;
+                latestResultEl.textContent = isNaN(amount) ? '-' : `${formatSmartNumber(latestActual.converted)} ${to}`;
+                latestRateEl.textContent = `1 ${from} = ${formatSmartNumber(latestActual.crossRate)} ${to}`;
+            } else {
+                latestDateEl.textContent = '-';
+                latestResultEl.textContent = '-';
+                latestRateEl.textContent = `Không có dữ liệu khớp ngày`;
+            }
+
+            const filteredRows = rows.filter(r => {
+                if (convFilterMode === 'actual') return r.type === 'Actual';
+                if (convFilterMode === 'forecast') return r.type === 'Forecast';
+                return true;
+            });
+
+            if (!filteredRows.length) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-zinc-400 italic">Không có dữ liệu phù hợp.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filteredRows.map(r => {
+                const isForecast = r.type === 'Forecast';
+                const badge = isForecast
+                    ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold text-white" style="background:var(--brand)">DB</span>`
+                    : `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-zinc-100 text-zinc-600 border border-zinc-200">TT</span>`;
+                return `
+                    <tr class="hover:bg-zinc-50 transition-colors">
+                        <td class="py-2 px-3 font-mono text-[11px] text-zinc-600 whitespace-nowrap">${r.date}</td>
+                        <td class="py-2 px-2 text-center">${badge}</td>
+                        <td class="py-2 px-3 text-right">
+                            <div class="font-bold text-black">${isNaN(amount) ? '-' : formatSmartNumber(r.converted)}</div>
+                            <div class="text-[10px] text-zinc-400">1:${formatSmartNumber(r.crossRate)}</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
 
         function parseCSV(text) {
             const rows = [];
@@ -485,7 +739,6 @@
                             }
                         });
                     } else if (r.key === 'plan_vtg') {
-                        // Wide format: one column per market code, one row per month-end date.
                         r.data.forEach(row => {
                             const rawDate = row.date || row.Date;
                             const d = new Date(rawDate);
@@ -508,6 +761,7 @@
                 });
 
                 initDashboard();
+                initCrossConverter();
             } catch (err) {
                 logDebug(`CRITICAL ERROR: ${err.message}`, '#ef4444');
                 console.error(err);
@@ -751,9 +1005,7 @@
                 if (lastActualDate) {
                     const today = new Date();
                     const targetPrevMonthEnd = new Date(today.getFullYear(), today.getMonth(), 0, 23, 59, 59, 999);
-                    // Always show the theoretical end-of-last-month date in the header
                     prevMonthEndDateStr = fmtDateDMY(targetPrevMonthEnd);
-                    // Find closest actual data on or before that date for the spot value
                     const candidates = actuals
                         .map(r => ({ row: r, date: new Date(r.date || r.Date) }))
                         .filter(item => !isNaN(item.date) && item.date <= targetPrevMonthEnd)
@@ -1258,7 +1510,6 @@
 
             const seriesData = globalQLabels.map(() => []);
 
-            // "Hiện tại" column: % change of current spot vs the selected baseline, always gray.
             const currentColData = markets.map(mkt => {
                 const points = rawData.charts[mkt] || [];
                 const actuals = points.filter(p => p.data_type === 'Actual' || p.data_type === 'actual');
@@ -1345,7 +1596,6 @@
                 });
             });
 
-            // Monochrome palette (near-black to light gray) for quarter columns; "Hiện tại" is always gray.
             const colors = ['#18181b', '#52525b', '#a1a1aa', '#d4d4d8'];
             const currentColColor = '#9ca3af';
             const labelConfig = { show: true, position: 'top', formatter: '{c}%', fontSize: 10, fontWeight: 'bold', color: '#3f3f46' };
