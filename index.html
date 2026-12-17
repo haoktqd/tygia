@@ -72,6 +72,10 @@
             border: 1px solid #e4e4e7;
         }
 
+        .pct-up {
+            color: var(--brand);
+        }
+
         .risk-green {
             color: #09090b;
             background: #fff;
@@ -833,7 +837,7 @@
                     if (Math.abs(v) < 0.0001) return { text: '— 0.00%', color: 'text-zinc-400' };
                     const arrow = v > 0 ? '▲' : '▼';
                     const sign = v > 0 ? '+' : '';
-                    const color = v > 0 ? 'text-black font-extrabold' : 'text-zinc-500';
+                    const color = v > 0 ? 'pct-up font-extrabold' : 'text-zinc-500';
                     return { text: `${arrow} ${sign}${v.toFixed(2)}%`, color };
                 };
 
@@ -869,7 +873,7 @@
                 qData.forEach(q => {
                     const pct = comparisonMode === 'eoy' ? q.pctEoy : comparisonMode === 'lm' ? q.pctLm : comparisonMode === 'plan' ? q.pctPlan : q.pctCurr;
                     const pctNum = pct !== null ? pct : NaN;
-                    const color = isNaN(pctNum) ? 'text-zinc-400' : pctNum > 0 ? 'text-black font-extrabold' : 'text-zinc-500';
+                    const color = isNaN(pctNum) ? 'text-zinc-400' : pctNum > 0 ? 'pct-up font-extrabold' : 'text-zinc-500';
                     const arrow = isNaN(pctNum) ? '' : pctNum > 0 ? '▲' : pctNum < 0 ? '▼' : '—';
                     const spotDisp = (q.spot !== null && !isNaN(q.spot)) ? fmtNum(q.spot) : '-';
                     const pctDisp = formatDelta(pct);
@@ -961,7 +965,7 @@
                         return `<span class="text-zinc-400 text-right font-bold">— 0.00%</span>`;
                     }
                     const arrow = pct > 0 ? '▲' : '▼';
-                    const colorClass = pct > 0 ? 'text-black font-extrabold' : 'text-zinc-500';
+                    const colorClass = pct > 0 ? 'pct-up font-extrabold' : 'text-zinc-500';
                     return `<span class="${colorClass} text-right font-bold">${arrow} ${formatDelta(pct)}</span>`;
                 };
 
@@ -1545,7 +1549,7 @@
 
                         const fmtPct = v => v == null ? '-' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
                         const fmtAbs = v => v == null ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 2 });
-                        const pctColor = v => v == null ? '#71717a' : v > 0 ? '#09090b' : v < 0 ? '#71717a' : '#71717a';
+                        const pctColor = v => v == null ? '#71717a' : v > 0 ? 'rgb(238,0,51)' : v < 0 ? '#71717a' : '#71717a';
 
                         let html = `<div style="font-weight:700;margin-bottom:6px;border-bottom:1px solid #e4e4e7;padding-bottom:4px;color:#09090b">${date}</div>`;
                         params.forEach(p => {
