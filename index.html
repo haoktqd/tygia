@@ -28,14 +28,14 @@
 
         .card {
             background: white;
-            border-radius: 16px;
+            border-radius: 12px;
             border: 1px solid #e4e4e7;
-            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.05);
-            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
         }
 
         .card:hover {
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            box-shadow: 0 3px 6px -1px rgb(0 0 0 / 0.05);
             border-color: #a1a1aa;
         }
 
@@ -43,10 +43,10 @@
             background: var(--gray-light);
             color: #3f3f46;
             text-transform: uppercase;
-            font-size: 0.72rem;
-            letter-spacing: 0.06em;
+            font-size: 0.68rem;
+            letter-spacing: 0.05em;
             font-weight: 700;
-            border-bottom: 2px solid #e4e4e7;
+            border-bottom: 1.5px solid #e4e4e7;
         }
 
         .risk-badge {
@@ -54,9 +54,9 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            padding: 4px 12px;
+            padding: 3px 10px;
             border-radius: 9999px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.02em;
         }
 
@@ -83,109 +83,104 @@
         }
 
         .chart-container {
-            height: 400px;
+            height: 360px;
             width: 100%;
         }
 
-        /* Custom scrollbar for clean layout */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
         }
 
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #f4f4f5;
         }
 
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
-            border-radius: 8px;
+            border-radius: 6px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-
-        .brief-compact {
-            line-height: 1.25;
-        }
     </style>
 </head>
 
-<body class="p-4 md:p-6 bg-white">
+<body class="p-3 md:p-4 bg-white">
 
-    <!-- Floating action container -->
-    <div
-        class="fixed top-4 right-4 z-50 flex items-center gap-2 bg-white/90 backdrop-blur-md p-1.5 rounded-xl border border-zinc-200 shadow-lg">
-        <button id="btn-download-forecasts"
-            class="text-white font-semibold text-xs py-2 px-4 rounded-lg shadow-sm transition-all flex items-center gap-1.5 hover:opacity-90"
-            style="background:var(--brand)">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-            </svg>
-            Tải File .xlsx
-        </button>
-    </div>
-
-    <!-- Layout Wrapper: Nội dung chính (trái) + Công cụ chuyển đổi tỷ giá chéo (phải) -->
-    <div class="max-w-[1640px] mx-auto flex flex-col xl:flex-row gap-6 items-start">
+    <!-- Layout 2 cột: Trái nội dung chính (mở rộng tối đa) + Phải chuyển đổi tỷ giá chéo -->
+    <div class="w-full max-w-[1920px] mx-auto flex flex-col lg:flex-row gap-4 items-start">
 
         <!-- MAIN CONTENT (LEFT) -->
-        <div class="flex-1 min-w-0 w-full space-y-8">
+        <div class="flex-1 min-w-0 w-full space-y-4">
 
-            <!-- Premium Header Area -->
+            <!-- Compact Header -->
             <header
-                class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-zinc-200 pb-6 gap-4">
+                class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-zinc-200 pb-3 gap-2">
                 <div>
-                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest mb-1.5 text-zinc-500">
-                        <span class="flex h-2 w-2 rounded-full animate-pulse" style="background:var(--brand)"></span>
+                    <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest mb-0.5 text-zinc-500">
+                        <span class="flex h-1.5 w-1.5 rounded-full animate-pulse" style="background:var(--brand)"></span>
                         Live Intelligence Platform
                     </div>
-                    <h1 class="text-3xl font-extrabold text-black tracking-tight md:text-4xl">
-                        HỆ THỐNG DỰ BÁO <span style="color:var(--brand)">TỶ GIÁ</span>
-                    </h1>
-                    <p class="text-zinc-500 font-medium text-sm mt-1">Chiến lược định lượng & Phân tích chuyên sâu</p>
+                    <div class="flex flex-wrap items-baseline gap-2.5">
+                        <h1 class="text-2xl md:text-3xl font-extrabold text-black tracking-tight">
+                            HỆ THỐNG DỰ BÁO <span style="color:var(--brand)">TỶ GIÁ</span>
+                        </h1>
+                        <span class="text-zinc-500 font-medium text-xs">Chiến lược định lượng & Phân tích chuyên sâu</span>
+                    </div>
                 </div>
-                <div
-                    class="text-xs font-mono text-zinc-500 bg-white px-4 py-3 rounded-xl border border-zinc-200 shadow-sm flex items-center gap-4">
-                    <div><span class="text-zinc-400 font-sans">VERSION:</span> v1.0</div>
-                    <div class="h-4 w-px bg-zinc-200"></div>
-                    <div><span class="text-zinc-400 font-sans">OWNER:</span> VTG</div>
+
+                <div class="flex items-center gap-2">
+                    <div
+                        class="text-[11px] font-mono text-zinc-500 bg-white px-3 py-1.5 rounded-lg border border-zinc-200 flex items-center gap-2.5">
+                        <div><span class="text-zinc-400 font-sans">VER:</span> v1.0</div>
+                        <div class="h-3 w-px bg-zinc-200"></div>
+                        <div><span class="text-zinc-400 font-sans">OWNER:</span> VTG</div>
+                    </div>
+                    <button id="btn-download-forecasts"
+                        class="text-white font-semibold text-xs py-1.5 px-3 rounded-lg transition-all flex items-center gap-1.5 hover:opacity-90 shrink-0"
+                        style="background:var(--brand)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        Tải .xlsx
+                    </button>
                 </div>
             </header>
 
-            <!-- Dynamic Control & Filter Toolbar -->
+            <!-- Compact Control & Filter Toolbar -->
             <div
-                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-zinc-200 rounded-2xl p-4 shadow-sm">
-                <div class="flex items-center gap-3">
-                    <div class="p-2 bg-zinc-50 rounded-lg text-zinc-500 border border-zinc-100">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white border border-zinc-200 rounded-xl px-3.5 py-2.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-1.5 bg-zinc-50 rounded-lg text-zinc-500 border border-zinc-200">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z">
                             </path>
                         </svg>
                     </div>
-                    <div>
-                        <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Chế độ xem bảng</span>
-                        <span class="text-sm font-semibold text-zinc-700">So sánh biến động tỷ giá</span>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Chế độ xem:</span>
+                        <span class="text-xs font-semibold text-zinc-700">So sánh biến động tỷ giá</span>
                     </div>
                 </div>
-                <div class="flex flex-wrap bg-zinc-100 p-1 rounded-xl border border-zinc-200 self-start sm:self-center">
+                <div class="flex flex-wrap bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 gap-0.5">
                     <button id="btn-vs-plan"
-                        class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
+                        class="px-3 py-1.5 text-xs font-semibold rounded-md text-zinc-500 hover:text-black bg-transparent transition-all">
                         So với Kế hoạch
                     </button>
                     <button id="btn-vs-current"
-                        class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-300 transition-all">
+                        class="px-3 py-1.5 text-xs font-bold rounded-md bg-white text-black shadow-xs border border-zinc-300 transition-all">
                         So với hiện tại
                     </button>
                     <button id="btn-vs-lm"
-                        class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
+                        class="px-3 py-1.5 text-xs font-semibold rounded-md text-zinc-500 hover:text-black bg-transparent transition-all">
                         So với cuối tháng trước
                     </button>
                     <button id="btn-vs-eoy"
-                        class="px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all">
+                        class="px-3 py-1.5 text-xs font-semibold rounded-md text-zinc-500 hover:text-black bg-transparent transition-all">
                         So với cuối năm trước (YTD)
                     </button>
                 </div>
@@ -193,12 +188,11 @@
 
             <!-- Executive Summary Section -->
             <section class="card overflow-hidden">
-                <div class="p-5 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/50">
-                    <div class="flex items-center gap-3">
-                        <div class="w-3 h-3 rounded-full bg-black"></div>
-                        <h2 class="text-base font-bold text-black tracking-tight">
-                            Bảng Tổng Hợp Dự Báo — <span id="summary-mode-label" class="font-extrabold" style="color:var(--brand)">So với hiện
-                                tại</span>
+                <div class="px-4 py-2.5 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/70">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2.5 h-2.5 rounded-full bg-black"></div>
+                        <h2 class="text-sm font-bold text-black tracking-tight">
+                            Bảng Tổng Hợp Dự Báo — <span id="summary-mode-label" class="font-extrabold" style="color:var(--brand)">So với hiện tại</span>
                         </h2>
                     </div>
                 </div>
@@ -206,14 +200,14 @@
                     <table class="w-full text-left border-collapse">
                         <thead class="table-header">
                             <tr id="summary-header-row">
-                                <th class="py-3 px-5 text-xs font-bold">Mã tỷ giá</th>
-                                <th class="py-3 px-5 text-xs font-bold">Quốc gia</th>
-                                <th id="col-eoy-spot" class="py-3 px-4 text-center text-xs font-bold">Cuối năm trước</th>
-                                <th id="col-lm-spot" class="py-3 px-4 text-center text-xs font-bold">Cuối tháng trước</th>
-                                <th id="col-current-spot" class="py-3 px-4 text-center text-xs font-bold">Hiện tại</th>
+                                <th class="py-2 px-3.5 text-xs font-bold">Mã tỷ giá</th>
+                                <th class="py-2 px-3.5 text-xs font-bold">Quốc gia</th>
+                                <th id="col-eoy-spot" class="py-2 px-3 text-center text-xs font-bold">Cuối năm trước</th>
+                                <th id="col-lm-spot" class="py-2 px-3 text-center text-xs font-bold">Cuối tháng trước</th>
+                                <th id="col-current-spot" class="py-2 px-3 text-center text-xs font-bold">Hiện tại</th>
                             </tr>
                         </thead>
-                        <tbody id="summary-body" class="divide-y divide-zinc-100 text-sm font-medium text-zinc-700">
+                        <tbody id="summary-body" class="divide-y divide-zinc-100 text-xs sm:text-sm font-medium text-zinc-700">
                         </tbody>
                     </table>
                 </div>
@@ -221,56 +215,55 @@
 
             <!-- Global Comparison Chart Section -->
             <section class="card overflow-hidden">
-                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50 flex items-center justify-between">
+                <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70 flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
                             </path>
                         </svg>
-                        <h3 class="text-base font-bold text-zinc-800">Biểu đồ so sánh biến động qua các quý (%)</h3>
+                        <h3 class="text-sm font-bold text-zinc-800">Biểu đồ so sánh biến động qua các quý (%)</h3>
                     </div>
                 </div>
-                <div class="p-5 bg-white">
-                    <div id="comparison-chart" style="height: 400px; width: 100%; min-width: 100%;"></div>
+                <div class="p-3 bg-white">
+                    <div id="comparison-chart" style="height: 350px; width: 100%; min-width: 100%;"></div>
                 </div>
             </section>
 
             <!-- Executive Briefs Grid -->
-            <section class="space-y-4">
-                <div class="flex items-center gap-2 px-1">
-                    <h3 class="text-lg font-bold text-zinc-800">Báo cáo & Nhận định chiến lược theo thị trường</h3>
+            <section class="space-y-3">
+                <div class="flex items-center gap-2 px-0.5">
+                    <h3 class="text-base font-bold text-zinc-800">Báo cáo & Nhận định chiến lược theo thị trường</h3>
                 </div>
-                <div id="briefs-container" class="grid grid-cols-1 gap-6"></div>
+                <div id="briefs-container" class="grid grid-cols-1 gap-4"></div>
             </section>
 
             <!-- World Market Events -->
             <section class="card overflow-hidden">
-                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50 flex items-center gap-2">
+                <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70 flex items-center gap-2">
                     <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
                         </path>
                     </svg>
-                    <h3 class="text-base font-bold text-zinc-800">Sự kiện kinh tế & Tác động dòng tiền thế giới</h3>
+                    <h3 class="text-sm font-bold text-zinc-800">Sự kiện kinh tế & Tác động dòng tiền thế giới</h3>
                 </div>
-                <div id="world-news" class="p-5 divide-y divide-zinc-100 overflow-y-auto max-h-[500px] bg-white"></div>
+                <div id="world-news" class="p-4 divide-y divide-zinc-100 overflow-y-auto max-h-[420px] bg-white"></div>
             </section>
 
             <!-- Scorecard Verification -->
             <section class="card overflow-hidden">
-                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50">
-                    <h2 class="text-base font-bold text-zinc-800">Kiểm định mô hình dự báo (Model Backtesting Scorecard)
-                    </h2>
+                <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70">
+                    <h2 class="text-sm font-bold text-zinc-800">Kiểm định mô hình dự báo (Model Backtesting Scorecard)</h2>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm border-collapse">
+                    <table class="w-full text-left text-xs sm:text-sm border-collapse">
                         <thead class="table-header">
                             <tr>
-                                <th class="py-3 px-6 text-xs">Thị trường</th>
-                                <th class="py-3 px-6 text-xs">MAE có trọng số (Model)</th>
-                                <th class="py-3 px-6 text-xs">MAE ngẫu nhiên (Random Walk)</th>
-                                <th class="py-3 px-6 text-xs">Mức độ cải thiện (%)</th>
+                                <th class="py-2 px-4 text-xs">Thị trường</th>
+                                <th class="py-2 px-4 text-xs">MAE có trọng số (Model)</th>
+                                <th class="py-2 px-4 text-xs">MAE ngẫu nhiên (Random Walk)</th>
+                                <th class="py-2 px-4 text-xs">Mức độ cải thiện (%)</th>
                             </tr>
                         </thead>
                         <tbody id="scorecard-body" class="divide-y divide-zinc-100 text-zinc-600 font-medium">
@@ -281,57 +274,62 @@
 
             <!-- Expert Reference -->
             <section class="card overflow-hidden">
-                <div class="p-5 border-b border-zinc-100 bg-zinc-50/50">
-                    <h2 class="text-base font-bold text-zinc-800">Tham chiếu dữ liệu vĩ mô chuyên gia</h2>
+                <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70">
+                    <h2 class="text-sm font-bold text-zinc-800">Tham chiếu dữ liệu vĩ mô chuyên gia</h2>
                 </div>
-                <div id="expert-container" class="p-6 divide-y divide-zinc-200 bg-white">
-                    <!-- Filled by JS -->
-                </div>
+                <div id="expert-container" class="p-4 divide-y divide-zinc-200 bg-white"></div>
             </section>
 
-            <!-- Modern Clean Footer -->
-            <footer class="text-center text-zinc-400 text-xs font-medium py-12 border-t border-zinc-200">
+            <!-- Compact Footer -->
+            <footer class="text-center text-zinc-400 text-xs font-medium py-4 border-t border-zinc-200">
                 &copy; VTG FX Intelligence.
             </footer>
         </div>
 
         <!-- RIGHT SIDEBAR: CROSS-RATE CONVERTER -->
-        <aside class="w-full xl:w-[370px] shrink-0 xl:sticky xl:top-16 space-y-4">
-            <div class="card overflow-hidden flex flex-col max-h-[calc(100vh-5rem)]">
+        <aside class="w-full lg:w-[340px] xl:w-[360px] shrink-0 lg:sticky lg:top-3">
+            <div class="card overflow-hidden flex flex-col max-h-[calc(100vh-1.5rem)]">
                 <!-- Header -->
-                <div class="p-4 border-b border-zinc-100 bg-zinc-50/60">
+                <div class="px-3.5 py-0.5 border-b border-zinc-100 bg-zinc-50/70">
                     <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-extrabold text-black tracking-tight flex items-center gap-2">
+                        <h3 class="text-xs leading-3 font-extrabold text-black tracking-tight flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full" style="background:var(--brand)"></span>
                             CHUYỂN ĐỔI TỶ GIÁ CHÉO
                         </h3>
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-zinc-200 text-zinc-500">
-                            Cross-FX
-                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] leading-[10px] font-bold uppercase tracking-wider px-1.5 py-0 rounded bg-white border border-zinc-200 text-zinc-500">
+                                Cross-FX
+                            </span>
+                            <button id="conv-toggle-list" type="button" aria-expanded="true" aria-controls="conv-timeline"
+                                title="Thu gọn danh sách"
+                                class="text-[9px] font-bold text-zinc-500 hover:text-black whitespace-nowrap">
+                                Thu gọn
+                            </button>
+                        </div>
                     </div>
-                    <p class="text-[11px] text-zinc-500 mt-1">Quy đổi quá khứ, hiện tại & dự báo theo dữ liệu USD gốc</p>
+                    <p class="text-[9px] leading-[10px] text-zinc-500">Danh sách quá khứ, hiện tại & dự báo (quy đổi qua USD)</p>
                 </div>
 
                 <!-- Controls -->
-                <div class="p-4 space-y-3 border-b border-zinc-100 bg-white">
+                <div class="p-3 space-y-2.5 border-b border-zinc-100 bg-white">
                     <div>
-                        <label for="conv-amount" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Số tiền cần đổi</label>
-                        <input id="conv-amount" type="number" min="0" step="any" value="1000"
-                            class="w-full px-3 py-2 text-sm font-bold text-black bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:border-black transition-colors"
+                        <label for="conv-amount" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Số tiền</label>
+                        <input id="conv-amount" type="text" inputmode="decimal" value="1,000"
+                            class="w-full px-2.5 py-1.5 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-lg focus:outline-none focus:border-black transition-colors"
                             placeholder="Nhập số tiền...">
                     </div>
 
-                    <div class="grid grid-cols-[1fr_auto_1fr] gap-2 items-end">
+                    <div class="grid grid-cols-[1fr_auto_1fr] gap-1.5 items-end">
                         <div>
                             <label for="conv-from" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Từ</label>
                             <select id="conv-from"
-                                class="w-full px-2.5 py-2 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:border-black">
+                                class="w-full px-2 py-1.5 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-lg focus:outline-none focus:border-black">
                             </select>
                         </div>
 
                         <button id="conv-swap" title="Đảo chiều tiền tệ"
-                            class="p-2 mb-0.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-600 transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="p-1.5 mb-0.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-600 transition-colors">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
                             </svg>
@@ -340,42 +338,43 @@
                         <div>
                             <label for="conv-to" class="block text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">Sang</label>
                             <select id="conv-to"
-                                class="w-full px-2.5 py-2 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-xl focus:outline-none focus:border-black">
+                                class="w-full px-2 py-1.5 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-lg focus:outline-none focus:border-black">
                             </select>
                         </div>
                     </div>
 
                     <!-- Highlighted Current Result -->
-                    <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                    <div class="p-2.5 rounded-lg bg-zinc-50 border border-zinc-200">
                         <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                             <span>Hiện tại mới nhất</span>
                             <span id="conv-latest-date">-</span>
                         </div>
-                        <div id="conv-latest-result" class="text-lg font-extrabold text-black mt-0.5 truncate">-</div>
-                        <div id="conv-latest-rate" class="text-[11px] font-medium text-zinc-500 mt-0.5">1 - = - -</div>
+                        <div id="conv-latest-result" class="text-base font-extrabold text-black mt-0.5 truncate">-</div>
+                        <div id="conv-latest-rate" class="text-[10px] font-medium text-zinc-500">1 - = - -</div>
                     </div>
 
                     <!-- Filter Tabs -->
-                    <div class="flex bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-[11px] font-semibold">
-                        <button data-filter="all" class="conv-filter-btn flex-1 py-1.5 rounded-md bg-white text-black shadow-xs font-bold transition-all">Tất cả</button>
-                        <button data-filter="actual" class="conv-filter-btn flex-1 py-1.5 rounded-md text-zinc-500 hover:text-black transition-all">Quá khứ</button>
-                        <button data-filter="forecast" class="conv-filter-btn flex-1 py-1.5 rounded-md text-zinc-500 hover:text-black transition-all">Dự báo</button>
+                    <div class="flex bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-[10px] font-semibold">
+                        <button data-filter="all" class="conv-filter-btn flex-1 py-1 rounded-md bg-white text-black shadow-2xs font-bold transition-all">Tất cả</button>
+                        <button data-filter="actual" class="conv-filter-btn flex-1 py-1 rounded-md text-zinc-500 hover:text-black transition-all">Quá khứ</button>
+                        <button data-filter="forecast" class="conv-filter-btn flex-1 py-1 rounded-md text-zinc-500 hover:text-black transition-all">Dự báo</button>
                     </div>
                 </div>
 
                 <!-- Timeline List -->
-                <div class="flex-1 overflow-y-auto bg-white min-h-[220px]">
+                <div id="conv-timeline" class="flex-1 min-h-0 max-h-[384px] overflow-y-auto bg-white">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead class="table-header sticky top-0 z-10">
-                            <tr>
-                                <th class="py-2 px-3">Ngày</th>
-                                <th class="py-2 px-2 text-center">Loại</th>
-                                <th class="py-2 px-3 text-right">Quy đổi</th>
+                            <tr class="h-6">
+                                <th class="py-0 px-2">Ngày</th>
+                                <th class="py-0 px-1 text-center">Loại</th>
+                                <th class="py-0 px-2 text-right">Quy đổi</th>
+                                <th class="py-0 px-2 text-right">Tỷ giá</th>
                             </tr>
                         </thead>
                         <tbody id="conv-table-body" class="divide-y divide-zinc-100 font-medium text-zinc-700">
                             <tr>
-                                <td colspan="3" class="py-8 text-center text-zinc-400 italic">Đang tải dữ liệu tỷ giá...</td>
+                                <td colspan="4" class="py-6 text-center text-zinc-400 italic">Đang tải dữ liệu tỷ giá...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -416,7 +415,7 @@
             data_quality: [], break_events: [], expert_reference: [],
             risk_analysis: [], charts: {}, plan: {}
         };
-        let chartModes = {}; // track display mode per chartId
+        let chartModes = {};
         let convFilterMode = 'all';
 
         function downloadForecastsXlsx() {
@@ -476,8 +475,24 @@
             const fromEl = document.getElementById('conv-from');
             const toEl = document.getElementById('conv-to');
             const swapEl = document.getElementById('conv-swap');
+            const toggleListEl = document.getElementById('conv-toggle-list');
+            const timelineEl = document.getElementById('conv-timeline');
 
-            if (amountEl) amountEl.addEventListener('input', updateCrossConverter);
+            if (amountEl) {
+                amountEl.addEventListener('input', () => {
+                    formatConverterAmount(amountEl);
+                    updateCrossConverter();
+                });
+            }
+            if (toggleListEl && timelineEl) {
+                toggleListEl.addEventListener('click', () => {
+                    const isExpanded = toggleListEl.getAttribute('aria-expanded') === 'true';
+                    timelineEl.hidden = isExpanded;
+                    toggleListEl.setAttribute('aria-expanded', String(!isExpanded));
+                    toggleListEl.textContent = isExpanded ? '15 dòng' : 'Thu gọn';
+                    toggleListEl.title = isExpanded ? 'Khôi phục mặc định: 15 dòng' : 'Thu gọn danh sách';
+                });
+            }
             if (fromEl) fromEl.addEventListener('change', updateCrossConverter);
             if (toEl) toEl.addEventListener('change', updateCrossConverter);
             if (swapEl) {
@@ -494,12 +509,31 @@
                     convFilterMode = btn.dataset.filter;
                     document.querySelectorAll('.conv-filter-btn').forEach(b => {
                         b.className = b === btn
-                            ? 'conv-filter-btn flex-1 py-1.5 rounded-md bg-white text-black shadow-xs font-bold transition-all'
-                            : 'conv-filter-btn flex-1 py-1.5 rounded-md text-zinc-500 hover:text-black transition-all';
+                            ? 'conv-filter-btn flex-1 py-1 rounded-md bg-white text-black shadow-2xs font-bold transition-all'
+                            : 'conv-filter-btn flex-1 py-1 rounded-md text-zinc-500 hover:text-black transition-all';
                     });
                     updateCrossConverter();
                 });
             });
+        }
+
+        function formatConverterAmount(input) {
+            const cursor = input.selectionStart;
+            const charactersBeforeCursor = input.value.slice(0, cursor).replace(/,/g, '').length;
+            const rawValue = input.value.replace(/,/g, '').replace(/[^\d.]/g, '');
+            const decimalIndex = rawValue.indexOf('.');
+            const integerPart = decimalIndex === -1 ? rawValue : rawValue.slice(0, decimalIndex);
+            const decimalPart = decimalIndex === -1 ? '' : `.${rawValue.slice(decimalIndex + 1).replace(/\./g, '')}`;
+            const formattedInteger = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            input.value = `${formattedInteger}${decimalPart}`;
+
+            let newCursor = 0;
+            let countedCharacters = 0;
+            while (newCursor < input.value.length && countedCharacters < charactersBeforeCursor) {
+                if (input.value[newCursor] !== ',') countedCharacters++;
+                newCursor++;
+            }
+            input.setSelectionRange(newCursor, newCursor);
         }
 
         function initCrossConverter() {
@@ -542,7 +576,7 @@
 
             if (!tbody || !fromEl || !toEl || !amountEl) return;
 
-            const amount = parseFloat(amountEl.value);
+            const amount = parseFloat(amountEl.value.replace(/,/g, ''));
             const from = fromEl.value;
             const to = toEl.value;
 
@@ -591,7 +625,6 @@
                 .filter(r => !isNaN(r.crossRate))
                 .sort((a, b) => b.ts - a.ts);
 
-            // Highlight latest actual row (or first available)
             const latestActual = rows.find(r => r.type === 'Actual') || rows[0];
             if (latestActual) {
                 latestDateEl.textContent = latestActual.date;
@@ -610,7 +643,7 @@
             });
 
             if (!filteredRows.length) {
-                tbody.innerHTML = `<tr><td colspan="3" class="py-8 text-center text-zinc-400 italic">Không có dữ liệu phù hợp.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-zinc-400 italic">Không có dữ liệu phù hợp.</td></tr>`;
                 return;
             }
 
@@ -620,13 +653,11 @@
                     ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold text-white" style="background:var(--brand)">DB</span>`
                     : `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-zinc-100 text-zinc-600 border border-zinc-200">TT</span>`;
                 return `
-                    <tr class="hover:bg-zinc-50 transition-colors">
-                        <td class="py-2 px-3 font-mono text-[11px] text-zinc-600 whitespace-nowrap">${r.date}</td>
-                        <td class="py-2 px-2 text-center">${badge}</td>
-                        <td class="py-2 px-3 text-right">
-                            <div class="font-bold text-black">${isNaN(amount) ? '-' : formatSmartNumber(r.converted)}</div>
-                            <div class="text-[10px] text-zinc-400">1:${formatSmartNumber(r.crossRate)}</div>
-                        </td>
+                    <tr class="h-6 hover:bg-zinc-50 transition-colors">
+                        <td class="py-0 px-2 font-mono text-[10px] text-zinc-600 whitespace-nowrap">${r.date}</td>
+                        <td class="py-0 px-1 text-center">${badge}</td>
+                        <td class="py-0 px-2 text-right font-bold text-black text-[11px] whitespace-nowrap">${isNaN(amount) ? '-' : formatSmartNumber(r.converted)}</td>
+                        <td class="py-0 px-2 text-right text-[10px] text-zinc-400 whitespace-nowrap">1:${formatSmartNumber(r.crossRate)}</td>
                     </tr>
                 `;
             }).join('');
@@ -694,12 +725,8 @@
                 return obj;
             });
         }
-        function logDebug(msg, color = 'white') {
-            console.log(msg);
-        }
 
         async function fetchAllData() {
-            logDebug("Starting data fetch...");
             try {
                 const fetchPromises = Object.entries(GIDS).map(async ([key, gid]) => {
                     const url = `${SPREADSHEET_BASE_URL}${gid}${SPREADSHEET_SUFFIX}`;
@@ -708,10 +735,9 @@
                         if (!response.ok) throw new Error(`HTTP ${response.status}`);
                         const text = await response.text();
                         const data = parseCSV(text);
-                        logDebug(`Loaded ${key}: ${data.length} rows`, '#4ade80');
                         return { key, data };
                     } catch (e) {
-                        logDebug(`Error ${key}: ${e.message}`, '#f87171');
+                        console.error(`Error ${key}: ${e.message}`);
                         return { key, data: [] };
                     }
                 });
@@ -763,16 +789,8 @@
                 initDashboard();
                 initCrossConverter();
             } catch (err) {
-                logDebug(`CRITICAL ERROR: ${err.message}`, '#ef4444');
                 console.error(err);
             }
-        }
-
-        function fmt2(val) {
-            if (val === null || val === undefined || val === '') return '-';
-            const n = parseFloat(val);
-            if (isNaN(n)) return val;
-            return n.toFixed(2);
         }
 
         function fmtNum(val, decimals) {
@@ -843,9 +861,9 @@
                 const btn = document.getElementById(`${chartId}-btn-${m}`);
                 if (!btn) return;
                 if (m === mode) {
-                    btn.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-200 transition-all';
+                    btn.className = 'px-2.5 py-1 text-xs font-bold rounded-md bg-white text-black shadow-2xs border border-zinc-200 transition-all';
                 } else {
-                    btn.className = 'px-3 py-1.5 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black transition-all';
+                    btn.className = 'px-2.5 py-1 text-xs font-semibold rounded-md text-zinc-500 hover:text-black transition-all';
                 }
             });
             renderEChart(chartId, mkt, rawData.charts[mkt] || [], mode);
@@ -853,20 +871,12 @@
 
         let currentComparisonMode = 'current';
 
-        function renderSummaryTable(comparisonMode) {
-            const summaryBody = document.getElementById('summary-body');
-            if (!summaryBody) return;
-            initDashboard(comparisonMode);
-        }
-
         function getQuarterEndForecasts(forecasts, lastActualDate) {
             if (!lastActualDate || isNaN(lastActualDate)) return [];
             const quarters = [];
-            let yr = lastActualDate.getFullYear();
-            let mo = lastActualDate.getMonth();
             const qEndMonths = [2, 5, 8, 11];
             let found = 0;
-            let searchYr = yr;
+            let searchYr = lastActualDate.getFullYear();
             let attempts = 0;
             while (found < 4 && attempts < 20) {
                 for (let qm of qEndMonths) {
@@ -924,8 +934,6 @@
             const chartsData = rawData.charts || {};
             const mkts = Object.keys(chartsData).sort();
 
-            if (mkts.length === 0) logDebug("No data in Forecasts charts!", "#facc15");
-
             let quarterLabels = [];
             for (const mkt of mkts) {
                 const chartData = chartsData[mkt] || [];
@@ -945,7 +953,7 @@
                 existingQths.forEach(th => th.remove());
                 quarterLabels.forEach(lbl => {
                     const th = document.createElement('th');
-                    th.className = 'py-3 px-4 text-center q-header text-xs font-bold border-b border-zinc-200 text-zinc-500';
+                    th.className = 'py-2 px-3 text-center q-header text-xs font-bold border-b border-zinc-200 text-zinc-500';
                     th.innerHTML = `Dự báo <span class="font-bold text-zinc-800 block">${lbl}</span>`;
                     summaryHeaderRow.appendChild(th);
                 });
@@ -960,7 +968,6 @@
                 let currentSpot = "-";
                 let currentSpotNum = null;
                 let currentDate = "-";
-                let riskScore = "-";
                 let trafficLight = "N/A";
 
                 if (actuals.length > 0) {
@@ -978,12 +985,7 @@
                 const firstForecast = forecasts[0] || null;
 
                 if (firstForecast) {
-                    const riskValue = firstForecast.riskscore || firstForecast.RiskScore;
                     const tlValue = (firstForecast.trafficlight || firstForecast.TrafficLight || '').toString().trim();
-                    if (riskValue !== undefined && riskValue !== null && String(riskValue).trim() !== '') {
-                        const parsed = parseFloat(String(riskValue).replace(',', '.'));
-                        if (!isNaN(parsed)) riskScore = parsed.toFixed(2);
-                    }
                     if (tlValue !== '') trafficLight = tlValue.toUpperCase();
                 }
 
@@ -1053,13 +1055,13 @@
 
                 if (mkt === mkts[0]) {
                     const colHdr = document.getElementById('col-current-spot');
-                    if (colHdr) colHdr.innerHTML = `Hiện tại <span class="font-medium text-[11px] block text-zinc-400 font-sans">${currentDateFmt}</span>`;
+                    if (colHdr) colHdr.innerHTML = `Hiện tại <span class="font-medium text-[10px] block text-zinc-400 font-sans">${currentDateFmt}</span>`;
 
                     const colHdrEoy = document.getElementById('col-eoy-spot');
-                    if (colHdrEoy) colHdrEoy.innerHTML = `Cuối năm trước <span class="font-medium text-[11px] block text-zinc-400 font-sans">31-12-${lastYear}</span>`;
+                    if (colHdrEoy) colHdrEoy.innerHTML = `Cuối năm trước <span class="font-medium text-[10px] block text-zinc-400 font-sans">31-12-${lastYear}</span>`;
 
                     const colHdrLm = document.getElementById('col-lm-spot');
-                    if (colHdrLm) colHdrLm.innerHTML = `Cuối tháng trước <span class="font-medium text-[11px] block text-zinc-400 font-sans">${prevMonthEndDateStr}</span>`;
+                    if (colHdrLm) colHdrLm.innerHTML = `Cuối tháng trước <span class="font-medium text-[10px] block text-zinc-400 font-sans">${prevMonthEndDateStr}</span>`;
                 }
 
                 let pctEoyToDisplay = null;
@@ -1069,14 +1071,11 @@
                 if (comparisonMode === 'current') {
                     pctEoyToDisplay = (!isNaN(prevYearEndSpot) && currentSpotNum) ? ((prevYearEndSpot / currentSpotNum - 1) * 100) : null;
                     pctLmToDisplay = (!isNaN(prevMonthEndSpot) && currentSpotNum) ? ((prevMonthEndSpot / currentSpotNum - 1) * 100) : null;
-                    pctCurrDisplay = null;
                 } else if (comparisonMode === 'eoy') {
-                    pctEoyToDisplay = null;
                     pctLmToDisplay = (!isNaN(prevMonthEndSpot) && !isNaN(prevYearEndSpot)) ? ((prevMonthEndSpot / prevYearEndSpot - 1) * 100) : null;
                     pctCurrDisplay = (!isNaN(currentSpotNum) && !isNaN(prevYearEndSpot)) ? ((currentSpotNum / prevYearEndSpot - 1) * 100) : null;
                 } else if (comparisonMode === 'lm') {
                     pctEoyToDisplay = (!isNaN(prevYearEndSpot) && !isNaN(prevMonthEndSpot)) ? ((prevYearEndSpot / prevMonthEndSpot - 1) * 100) : null;
-                    pctLmToDisplay = null;
                     pctCurrDisplay = (!isNaN(currentSpotNum) && !isNaN(prevMonthEndSpot)) ? ((currentSpotNum / prevMonthEndSpot - 1) * 100) : null;
                 } else if (comparisonMode === 'plan') {
                     pctEoyToDisplay = pctVsPlanEoy;
@@ -1101,19 +1100,19 @@
                 tr.className = "hover:bg-zinc-50 transition-colors border-b border-zinc-100";
 
                 let tdCells = `
-                    <td class="py-3 px-5 font-bold text-black">${mkt}</td>
-                    <td class="py-3 px-5 font-semibold text-zinc-500">${countryName}</td>
-                    <td class="py-3 px-4 text-center">
+                    <td class="py-2 px-3.5 font-bold text-black">${mkt}</td>
+                    <td class="py-2 px-3.5 font-semibold text-zinc-500">${countryName}</td>
+                    <td class="py-2 px-3 text-center">
                         <div class="font-bold text-zinc-800">${isNaN(prevYearEndSpot) ? '-' : fmtNum(prevYearEndSpot)}</div>
-                        <div class="text-[11px] font-bold ${eoyStyle.color}">${eoyStyle.text}</div>
+                        <div class="text-[10px] font-bold ${eoyStyle.color}">${eoyStyle.text}</div>
                     </td>
-                    <td class="py-3 px-4 text-center">
+                    <td class="py-2 px-3 text-center">
                         <div class="font-bold text-zinc-800">${isNaN(prevMonthEndSpot) ? '-' : fmtNum(prevMonthEndSpot)}</div>
-                        <div class="text-[11px] font-bold ${lmStyle.color}">${lmStyle.text}</div>
+                        <div class="text-[10px] font-bold ${lmStyle.color}">${lmStyle.text}</div>
                     </td>
-                    <td class="py-3 px-4 text-center bg-zinc-50">
+                    <td class="py-2 px-3 text-center bg-zinc-50">
                         <div class="font-extrabold text-black">${currentSpot}</div>
-                        <div class="text-[11px] font-bold ${currStyle.color}">${currStyle.text}</div>
+                        <div class="text-[10px] font-bold ${currStyle.color}">${currStyle.text}</div>
                     </td>`;
 
                 const formatDelta = (v) => {
@@ -1130,25 +1129,23 @@
                     const spotDisp = (q.spot !== null && !isNaN(q.spot)) ? fmtNum(q.spot) : '-';
                     const pctDisp = formatDelta(pct);
                     tdCells += `
-                    <td class="py-3 px-4 text-center">
+                    <td class="py-2 px-3 text-center">
                         <div class="font-bold text-zinc-800">${spotDisp}</div>
-                        <div class="text-[11px] font-bold ${color}">${arrow} ${pctDisp}</div>
+                        <div class="text-[10px] font-bold ${color}">${arrow} ${pctDisp}</div>
                     </td>`;
                 });
 
                 tr.innerHTML = tdCells;
                 summaryBody.appendChild(tr);
 
-                // Brief component
                 const brief = document.createElement('div');
-                brief.className = "card p-6 bg-white";
+                brief.className = "card p-4 bg-white";
 
                 const chartId = 'echart-' + mkt.replace(/[^a-zA-Z0-9]/g, '');
                 if (!chartModes[chartId]) chartModes[chartId] = 'abs';
                 const currentChartMode = chartModes[chartId];
 
-                const firstForecastRow = firstForecast;
-                const riskRow = firstForecastRow || (rawData.risk_analysis || []).find(r => {
+                const riskRow = firstForecast || (rawData.risk_analysis || []).find(r => {
                     const key = String(r.market || r.Market || '').trim().toUpperCase();
                     return key === mkt.toUpperCase();
                 });
@@ -1173,13 +1170,13 @@
                 const scoreComment = (score, indicatorKey) => {
                     const x = parseFloat(String(score).replace(',', '.'));
                     if (score === '-' || score === undefined || score === null || String(score).trim() === '' || isNaN(x))
-                        return '<span class="text-zinc-400 text-xs font-semibold whitespace-nowrap">— Chưa cấu hình</span>';
+                        return '<span class="text-zinc-400 text-[11px] font-semibold whitespace-nowrap">— Chưa cấu hình</span>';
                     const thresholds = indicatorThresholds[indicatorKey] || { high: 50, medium: 25 };
                     if (x >= thresholds.high)
-                        return '<span class="text-white px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap" style="background:var(--brand)">Cao</span>';
+                        return '<span class="text-white px-2 py-0.5 rounded text-[11px] font-bold whitespace-nowrap" style="background:var(--brand)">Cao</span>';
                     if (x >= thresholds.medium)
-                        return '<span class="text-zinc-700 bg-zinc-200 px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap">Trung bình</span>';
-                    return '<span class="text-black bg-white border border-zinc-300 px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap">Thấp</span>';
+                        return '<span class="text-zinc-700 bg-zinc-200 px-2 py-0.5 rounded text-[11px] font-bold whitespace-nowrap">Trung bình</span>';
+                    return '<span class="text-black bg-white border border-zinc-300 px-2 py-0.5 rounded text-[11px] font-bold whitespace-nowrap">Thấp</span>';
                 };
 
                 if (riskRow) {
@@ -1191,7 +1188,7 @@
                             }
                         }
                         scoreLines.push(`
-                            <div class="flex justify-between items-center text-xs text-zinc-600 border-b border-zinc-100 py-2 last:border-0 gap-2">
+                            <div class="flex justify-between items-center text-xs text-zinc-600 border-b border-zinc-100 py-1.5 last:border-0 gap-2">
                                 <span class="font-medium text-zinc-700">${field.label}</span>
                                 <span class="shrink-0">${scoreComment(rawScore, field.key)}</span>
                             </div>
@@ -1206,7 +1203,7 @@
 
                 const eventLines = marketEvents.map(ev => {
                     const text = ev.content || ev.Content || ev.event || ev.Event || ev.headline || ev.Headline || ev.description || ev.Description || '';
-                    return `<div class="text-xs text-zinc-700 leading-relaxed bg-white p-3 rounded-lg border border-zinc-200 shadow-xs">${text}</div>`;
+                    return `<div class="text-xs text-zinc-700 leading-snug bg-white p-2.5 rounded-lg border border-zinc-200">${text}</div>`;
                 });
 
                 const renderBriefDeltaCell = (pct) => {
@@ -1228,7 +1225,7 @@
                     const planDisp = (item.plan !== null && item.plan !== undefined && !isNaN(item.plan) && item.plan !== 0) ? fmtNum(item.plan) : '-';
 
                     return `
-                    <div class="grid grid-cols-9 gap-2 min-w-[760px] text-xs py-2 border-b border-zinc-100 last:border-0 font-medium items-center">
+                    <div class="grid grid-cols-9 gap-2 min-w-[740px] text-xs py-1.5 border-b border-zinc-100 last:border-0 font-medium items-center">
                         <span class="text-black font-bold leading-tight text-left">${item.label}</span>
                         <span class="${spotDisp === '-' ? 'text-zinc-400' : 'text-zinc-700'} text-right font-semibold">${spotDisp}</span>
                         ${renderBriefDeltaCell(item.pctCurr)}
@@ -1281,77 +1278,59 @@
                 const qBriefRows = allTimelineItems.map(item => renderBriefRow(item)).join('');
 
                 brief.innerHTML = `
-                    <div class="flex justify-between items-start mb-4 pb-3 border-b border-zinc-100">
-                        <div>
-                            <span class="text-2xl font-black text-black tracking-tight block">${mkt}</span>
+                    <div class="flex justify-between items-center mb-3 pb-2 border-b border-zinc-100">
+                        <div class="flex items-baseline gap-2.5">
+                            <span class="text-xl font-black text-black tracking-tight">${mkt}</span>
                             <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">${countryName}</span>
                         </div>
-                        <span class="risk-badge risk-${trafficLight.toLowerCase()} shadow-xs font-bold text-[11px]">${trafficLight}</span>
+                        <span class="risk-badge risk-${trafficLight.toLowerCase()} font-bold text-[10px]">${trafficLight}</span>
                     </div>
 
-                    <!-- Forecast timeline -->
-                    <div class="mb-5 bg-white border border-zinc-200 rounded-xl p-3 shadow-xs overflow-x-auto">
-                        <div class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2 border-b border-zinc-100 pb-1.5 grid grid-cols-9 gap-2 min-w-[760px]">
+                    <div class="mb-3 bg-white border border-zinc-200 rounded-lg p-2.5 overflow-x-auto">
+                        <div class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mb-1.5 border-b border-zinc-100 pb-1 grid grid-cols-9 gap-2 min-w-[740px]">
                             <span class="text-left">Kỳ hạn</span>
                             <span class="text-right">Tỷ giá</span>
                             <span class="text-right">Vs hiện tại</span>
                             <span class="text-right">Tháng trước</span>
                             <span class="text-right">Vs tháng trước</span>
                             <span class="text-right">Cuối năm trước</span>
-                            <span class="text-right">Vs cuối năm trước (YTD)</span>
+                            <span class="text-right">Vs cuối năm (YTD)</span>
                             <span class="text-right">Kế hoạch</span>
-                            <span class="text-right">Vs Kế hoạch</span>
+                            <span class="text-right">Vs KH</span>
                         </div>
                         ${qBriefRows ? qBriefRows : '<div class="text-xs text-zinc-400 italic py-2 text-center">Không có dữ liệu dự báo</div>'}
                     </div>
 
-                    <!-- 2 Cột: Tác động các yếu tố (30%) & Nhận định Chuyên gia (70%) -->
-                    <div class="grid grid-cols-1 md:grid-cols-10 gap-4 mb-5">
+                    <div class="grid grid-cols-1 md:grid-cols-10 gap-3 mb-3">
                         <div class="md:col-span-3 flex flex-col">
-                            <h4 class="text-xs font-bold text-black uppercase tracking-wider mb-2 flex items-center gap-1.5 leading-tight">
-                                <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                </svg>
-                                <span>Tác động của các yếu tố đến biến động tỷ giá</span>
-                            </h4>
-                            <div class="bg-zinc-50 rounded-xl px-3.5 py-2 border border-zinc-100 flex-1 flex flex-col justify-around">
-                                ${scoreLines.length > 0 ? scoreLines.join('') : '<p class="text-xs text-zinc-400 italic py-4 text-center">Chưa có dữ liệu đánh giá yếu tố tác động.</p>'}
+                            <h4 class="text-[11px] font-bold text-black uppercase tracking-wider mb-1.5">Tác động yếu tố</h4>
+                            <div class="bg-zinc-50 rounded-lg px-3 py-1.5 border border-zinc-100 flex-1 flex flex-col justify-around">
+                                ${scoreLines.length > 0 ? scoreLines.join('') : '<p class="text-xs text-zinc-400 italic py-3 text-center">Chưa có dữ liệu.</p>'}
                             </div>
                         </div>
 
                         <div class="md:col-span-7 flex flex-col">
-                            <h4 class="text-xs font-bold text-black uppercase tracking-wider mb-2 flex items-center gap-1.5 leading-tight">
-                                <span>&#9656;</span>
-                                <span>Nhận định Chuyên gia</span>
-                            </h4>
-                            <div class="bg-zinc-50 rounded-xl p-3 border border-zinc-100 flex-1 overflow-y-auto max-h-[260px] space-y-2">
-                                ${eventLines.length > 0 ? eventLines.join('') : '<p class="text-xs text-zinc-400 italic py-4 text-center">Không có nhận định chuyên gia gần đây.</p>'}
+                            <h4 class="text-[11px] font-bold text-black uppercase tracking-wider mb-1.5">Nhận định Chuyên gia</h4>
+                            <div class="bg-zinc-50 rounded-lg p-2.5 border border-zinc-100 flex-1 overflow-y-auto max-h-[210px] space-y-1.5">
+                                ${eventLines.length > 0 ? eventLines.join('') : '<p class="text-xs text-zinc-400 italic py-3 text-center">Không có nhận định gần đây.</p>'}
                             </div>
                         </div>
                     </div>
 
-                    <!-- Đường xu hướng lịch sử & Biên dự báo -->
-                    <div class="pt-4 border-t border-zinc-100">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                    <div class="pt-3 border-t border-zinc-100">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                             <div>
-                                <h4 class="text-xs font-bold text-black uppercase tracking-wider flex items-center gap-1.5">
-                                    <svg class="w-3.5 h-3.5" style="color:var(--brand)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
-                                    </svg>
-                                    Đường xu hướng lịch sử & Biên dự báo
-                                </h4>
-                                <p class="text-[11px] text-zinc-400 font-medium">Lịch sử thực tế và dải băng dự báo phân vị 80%</p>
+                                <h4 class="text-[11px] font-bold text-black uppercase tracking-wider">Đường xu hướng lịch sử & Biên dự báo</h4>
+                                <p class="text-[10px] text-zinc-400 font-medium">Lịch sử thực tế và dải băng dự báo phân vị 80%</p>
                             </div>
-                            <div class="flex bg-zinc-100 p-0.5 rounded-xl border border-zinc-200 self-start sm:self-center gap-0.5">
-                                <button id="${chartId}-btn-abs" onclick="setChartMode('${chartId}','${mkt}','abs')" class="px-3 py-1.5 text-xs ${currentChartMode === 'abs' ? 'font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-200' : 'font-semibold rounded-lg text-zinc-500 hover:text-black'} transition-all">Tỷ giá gốc</button>
-                                <button id="${chartId}-btn-yoy" onclick="setChartMode('${chartId}','${mkt}','yoy')" class="px-3 py-1.5 text-xs ${currentChartMode === 'yoy' ? 'font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-200' : 'font-semibold rounded-lg text-zinc-500 hover:text-black'} transition-all">YoY %</button>
-                                <button id="${chartId}-btn-mom" onclick="setChartMode('${chartId}','${mkt}','mom')" class="px-3 py-1.5 text-xs ${currentChartMode === 'mom' ? 'font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-200' : 'font-semibold rounded-lg text-zinc-500 hover:text-black'} transition-all">MoM %</button>
-                                <button id="${chartId}-btn-ytd" onclick="setChartMode('${chartId}','${mkt}','ytd')" class="px-3 py-1.5 text-xs ${currentChartMode === 'ytd' ? 'font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-200' : 'font-semibold rounded-lg text-zinc-500 hover:text-black'} transition-all">YTD %</button>
+                            <div class="flex bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 self-start sm:self-center gap-0.5">
+                                <button id="${chartId}-btn-abs" onclick="setChartMode('${chartId}','${mkt}','abs')" class="px-2.5 py-1 text-xs ${currentChartMode === 'abs' ? 'font-bold rounded-md bg-white text-black shadow-2xs border border-zinc-200' : 'font-semibold rounded-md text-zinc-500 hover:text-black'} transition-all">Tỷ giá gốc</button>
+                                <button id="${chartId}-btn-yoy" onclick="setChartMode('${chartId}','${mkt}','yoy')" class="px-2.5 py-1 text-xs ${currentChartMode === 'yoy' ? 'font-bold rounded-md bg-white text-black shadow-2xs border border-zinc-200' : 'font-semibold rounded-md text-zinc-500 hover:text-black'} transition-all">YoY %</button>
+                                <button id="${chartId}-btn-mom" onclick="setChartMode('${chartId}','${mkt}','mom')" class="px-2.5 py-1 text-xs ${currentChartMode === 'mom' ? 'font-bold rounded-md bg-white text-black shadow-2xs border border-zinc-200' : 'font-semibold rounded-md text-zinc-500 hover:text-black'} transition-all">MoM %</button>
+                                <button id="${chartId}-btn-ytd" onclick="setChartMode('${chartId}','${mkt}','ytd')" class="px-2.5 py-1 text-xs ${currentChartMode === 'ytd' ? 'font-bold rounded-md bg-white text-black shadow-2xs border border-zinc-200' : 'font-semibold rounded-md text-zinc-500 hover:text-black'} transition-all">YTD %</button>
                             </div>
                         </div>
-                        <div id="${chartId}" class="chart-container" style="height:380px; width:100%;"></div>
+                        <div id="${chartId}" class="chart-container" style="height:340px; width:100%;"></div>
                     </div>
                 `;
 
@@ -1361,7 +1340,6 @@
                 }, 0);
             });
 
-            // WORLD NEWS Clean Light Theme
             const worldNews = document.getElementById('world-news');
             if (worldNews) {
                 worldNews.innerHTML = '';
@@ -1377,14 +1355,14 @@
 
                 newsItems.forEach(row => {
                     const item = document.createElement('div');
-                    item.className = "py-3.5 first:pt-0 last:pb-0";
+                    item.className = "py-2.5 first:pt-0 last:pb-0";
                     item.innerHTML = `
-                        <div class="flex items-center gap-2 mb-1.5">
-                            <span class="px-2 py-0.5 bg-zinc-100 text-zinc-600 font-bold rounded text-[9px] tracking-wide uppercase border border-zinc-200">${row.theme || row.Theme || 'UNCLASSIFIED'}</span>
-                            <span class="text-[11px] text-zinc-400 font-medium">${row.date || row.Date || 'UNKNOWN'}</span>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="px-1.5 py-0.5 bg-zinc-100 text-zinc-600 font-bold rounded text-[9px] tracking-wide uppercase border border-zinc-200">${row.theme || row.Theme || 'UNCLASSIFIED'}</span>
+                            <span class="text-[10px] text-zinc-400 font-medium">${row.date || row.Date || 'UNKNOWN'}</span>
                         </div>
-                        <h4 class="text-sm font-bold text-black mb-2 leading-snug">${row.headline || row.Headline || ''}</h4>
-                        <div class="text-xs text-zinc-800 bg-zinc-50 p-3 rounded-xl border border-zinc-200 leading-relaxed">
+                        <h4 class="text-xs sm:text-sm font-bold text-black mb-1.5 leading-snug">${row.headline || row.Headline || ''}</h4>
+                        <div class="text-xs text-zinc-800 bg-zinc-50 p-2.5 rounded-lg border border-zinc-200 leading-relaxed">
                             <span class="font-extrabold uppercase text-[9px] block mb-0.5 tracking-wider" style="color:var(--brand)">Hệ quả tỷ giá (FX Implication):</span>
                             ${row.fx_implication || row.FX_Implication || ''}
                         </div>
@@ -1393,7 +1371,6 @@
                 });
             }
 
-            // SCORECARD BACKTESTING
             const scorecardBody = document.getElementById('scorecard-body');
             if (scorecardBody) {
                 scorecardBody.innerHTML = '';
@@ -1401,31 +1378,30 @@
                     const tr = document.createElement('tr');
                     tr.className = "hover:bg-zinc-50 transition-colors";
                     tr.innerHTML = `
-                        <td class="py-3 px-6 font-bold text-black">${row.market || row.Market}</td>
-                        <td class="py-3 px-6 font-mono text-xs">${(row.weightedmae || row.WeightedMAE || 0).toFixed(4)}</td>
-                        <td class="py-3 px-6 font-mono text-xs text-zinc-400">${(row.rw_mae || row.RW_MAE || 0).toFixed(4)}</td>
-                        <td class="py-3 px-6 font-bold ${(row.improvement_vs_rw_pct || row.Improvement_vs_RW_pct) > 0 ? 'text-black' : 'text-zinc-400'}">${fmtNum(row.improvement_vs_rw_pct || row.Improvement_vs_RW_pct || 0)}%</td>
+                        <td class="py-2 px-4 font-bold text-black">${row.market || row.Market}</td>
+                        <td class="py-2 px-4 font-mono text-xs">${(row.weightedmae || row.WeightedMAE || 0).toFixed(4)}</td>
+                        <td class="py-2 px-4 font-mono text-xs text-zinc-400">${(row.rw_mae || row.RW_MAE || 0).toFixed(4)}</td>
+                        <td class="py-2 px-4 font-bold ${(row.improvement_vs_rw_pct || row.Improvement_vs_RW_pct) > 0 ? 'text-black' : 'text-zinc-400'}">${fmtNum(row.improvement_vs_rw_pct || row.Improvement_vs_RW_pct || 0)}%</td>
                     `;
                     scorecardBody.appendChild(tr);
                 });
             }
 
-            // EXPERT REF
             const expertContainer = document.getElementById('expert-container');
             if (expertContainer) {
                 expertContainer.innerHTML = '';
                 (rawData.expert_reference || []).forEach(row => {
                     const block = document.createElement('div');
-                    block.className = "py-6 first:pt-0 last:pb-0";
+                    block.className = "py-4 first:pt-0 last:pb-0";
                     block.innerHTML = `
-                        <div class="flex items-center gap-2 mb-3">
-                            <div class="w-1.5 h-3 rounded-xs" style="background:var(--brand)"></div>
-                            <h4 class="text-base font-bold text-black uppercase tracking-tight">${row.market || row.Market || '-'} Markets Insight</h4>
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-1.5 h-3 rounded-2xs" style="background:var(--brand)"></div>
+                            <h4 class="text-sm font-bold text-black uppercase tracking-tight">${row.market || row.Market || '-'} Markets Insight</h4>
                         </div>
-                        <div class="space-y-3 pl-1">
-                            ${(row.specialnotes || row.SpecialNotes) ? `<div><span class="text-[11px] font-bold text-zinc-400 uppercase block mb-0.5">Lưu ý đặc biệt:</span><p class="text-xs text-black bg-zinc-50 p-2.5 rounded-lg border-l-2 italic leading-relaxed" style="border-color:var(--brand)">${row.specialnotes || row.SpecialNotes}</p></div>` : ''}
-                            ${(row.summary || row.Summary) ? `<div><span class="text-[11px] font-bold text-zinc-400 uppercase block mb-0.5">Tóm tắt:</span><p class="text-xs text-zinc-600 leading-relaxed whitespace-pre-line bg-zinc-50 p-3 rounded-lg border border-zinc-100">${row.summary || row.Summary}</p></div>` : ''}
-                            ${(row.explanation || row.Explanation) ? `<div><span class="text-[11px] font-bold text-zinc-400 uppercase block mb-0.5">Phân tích & Luận điểm vĩ mô:</span><p class="text-xs text-zinc-600 leading-relaxed whitespace-pre-line bg-zinc-50 p-3 rounded-lg border border-zinc-100">${row.explanation || row.Explanation}</p></div>` : ''}
+                        <div class="space-y-2 pl-1">
+                            ${(row.specialnotes || row.SpecialNotes) ? `<div><span class="text-[10px] font-bold text-zinc-400 uppercase block mb-0.5">Lưu ý đặc biệt:</span><p class="text-xs text-black bg-zinc-50 p-2 rounded-lg border-l-2 italic leading-relaxed" style="border-color:var(--brand)">${row.specialnotes || row.SpecialNotes}</p></div>` : ''}
+                            ${(row.summary || row.Summary) ? `<div><span class="text-[10px] font-bold text-zinc-400 uppercase block mb-0.5">Tóm tắt:</span><p class="text-xs text-zinc-600 leading-relaxed whitespace-pre-line bg-zinc-50 p-2.5 rounded-lg border border-zinc-100">${row.summary || row.Summary}</p></div>` : ''}
+                            ${(row.explanation || row.Explanation) ? `<div><span class="text-[10px] font-bold text-zinc-400 uppercase block mb-0.5">Phân tích & Luận điểm vĩ mô:</span><p class="text-xs text-zinc-600 leading-relaxed whitespace-pre-line bg-zinc-50 p-2.5 rounded-lg border border-zinc-100">${row.explanation || row.Explanation}</p></div>` : ''}
                         </div>
                     `;
                     expertContainer.appendChild(block);
@@ -1433,7 +1409,6 @@
             }
 
             initComparisonChart();
-            logDebug("Dashboard update complete.", "#4ade80");
         }
 
         let comparisonChart;
@@ -1486,9 +1461,9 @@
         }
 
         function updateComparisonStyle(active, ...inactives) {
-            active.className = "px-4 py-2 text-xs font-bold rounded-lg bg-white text-black shadow-sm border border-zinc-300 transition-all";
+            active.className = "px-3 py-1.5 text-xs font-bold rounded-md bg-white text-black shadow-2xs border border-zinc-300 transition-all";
             inactives.forEach(inactive => {
-                inactive.className = "px-4 py-2 text-xs font-semibold rounded-lg text-zinc-500 hover:text-black bg-transparent transition-all";
+                inactive.className = "px-3 py-1.5 text-xs font-semibold rounded-md text-zinc-500 hover:text-black bg-transparent transition-all";
             });
         }
 
@@ -1599,7 +1574,6 @@
             const colors = ['#18181b', '#52525b', '#a1a1aa', '#d4d4d8'];
             const currentColColor = '#9ca3af';
             const labelConfig = { show: true, position: 'top', formatter: '{c}%', fontSize: 10, fontWeight: 'bold', color: '#3f3f46' };
-
             const allLegend = ['Hiện tại', ...globalQLabels];
 
             const option = {
@@ -1608,29 +1582,23 @@
                     trigger: 'axis', axisPointer: { type: 'shadow' },
                     backgroundColor: 'rgba(255, 255, 255, 0.98)',
                     borderColor: '#d4d4d8', borderWidth: 1, textStyle: { color: '#09090b' },
-                    shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.03)',
                     formatter: (params) => {
-                        let res = `<div style="font-weight:700;margin-bottom:8px;border-bottom:1px solid #e4e4e7;padding-bottom:5px;font-size:13px">${params[0].name} <span style="font-weight:500;color:#a1a1aa;font-size:11px">(so với ${mode === 'plan' ? 'Kế hoạch' : mode === 'eoy' ? 'cuối năm' : mode === 'lm' ? 'cuối tháng trước' : 'hiện tại'})</span></div>`;
+                        let res = `<div style="font-weight:700;margin-bottom:6px;border-bottom:1px solid #e4e4e7;padding-bottom:4px;font-size:12px">${params[0].name}</div>`;
                         params.forEach(p => {
                             const spotText = p.data && p.data.spot !== undefined ? p.data.spot : '-';
                             const valSign = p.value > 0 ? '+' : '';
-                            res += `<div style="display:flex;justify-content:space-between;gap:24px;margin-bottom:4px;font-size:12px">
-                                <span style="display:flex;align-items:center;">
-                                    <span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:6px"></span>
-                                    <span style="color:#71717a;font-weight:500">${p.seriesName}:</span>
-                                </span>
-                                <div style="display:flex;align-items:baseline;gap:8px">
-                                    <span style="font-weight:700;color:${p.color}">${p.value !== undefined ? valSign + p.value + '%' : '-'}</span>
-                                    <span style="color:#a1a1aa;font-size:11px;width:65px;text-align:right">(${spotText})</span>
-                                </div>
+                            res += `<div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:3px;font-size:12px">
+                                <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:6px"></span>${p.seriesName}:</span>
+                                <span><strong>${valSign}${p.value}%</strong> <span style="color:#a1a1aa;font-size:11px">(${spotText})</span></span>
                             </div>`;
                         });
                         return res;
                     }
                 },
-                legend: { data: allLegend, bottom: 5, icon: 'circle', textStyle: { color: '#3f3f46', fontWeight: 600 } },
-                xAxis: { type: 'category', data: markets, axisLine: { lineStyle: { color: '#e4e4e7' } }, axisLabel: { color: '#52525b', fontWeight: 500 } },
-                yAxis: { type: 'value', splitLine: { lineStyle: { color: '#f4f4f5' } }, axisLabel: { formatter: '{value}%', color: '#71717a' } },
+                legend: { data: allLegend, bottom: 0, icon: 'circle', textStyle: { color: '#3f3f46', fontWeight: 600, fontSize: 11 } },
+                grid: { top: 28, left: 10, right: 10, bottom: 34, containLabel: true },
+                xAxis: { type: 'category', data: markets, axisLine: { lineStyle: { color: '#e4e4e7' } }, axisLabel: { color: '#52525b', fontWeight: 600, fontSize: 11 } },
+                yAxis: { type: 'value', splitLine: { lineStyle: { color: '#f4f4f5' } }, axisLabel: { formatter: '{value}%', color: '#71717a', fontSize: 11 } },
                 series: [
                     {
                         name: 'Hiện tại', type: 'bar',
@@ -1673,69 +1641,17 @@
             const actualValues = spotBase.filter((v, i) => isActual[i] && v !== null && !isNaN(v));
             const returns = [];
             for (let i = 1; i < actualValues.length; i++) {
-                if (actualValues[i - 1] > 0) {
-                    returns.push(actualValues[i] / actualValues[i - 1] - 1);
-                }
+                if (actualValues[i - 1] > 0) returns.push(actualValues[i] / actualValues[i - 1] - 1);
             }
 
             const meanReturn = returns.reduce((a, b) => a + b, 0) / (returns.length || 1);
             const variance = returns.reduce((acc, rv) => acc + Math.pow(rv - meanReturn, 2), 0) / (returns.length || 1);
             const stddev = Math.sqrt(variance) || 0.001;
             const z = 1.28155;
-
             const round2 = (x) => (x === null || x === undefined || isNaN(x) ? null : Number(x.toFixed(2)));
 
-            const p10s = spotBase.map((v, i) => {
-                if (v === null || isNaN(v)) return null;
-                if (isForecast[i]) return round2(Math.max(0, v * (1 - z * stddev)));
-                return null;
-            });
-            const p90s = spotBase.map((v, i) => {
-                if (v === null || isNaN(v)) return null;
-                if (isForecast[i]) return round2(v * (1 + z * stddev));
-                return null;
-            });
-
-            const countryName = MKT_MAP[mktName] || mktName;
-            const breakEvents = (rawData.break_events || []).filter(e => {
-                const breakMarket = String(e.market || e.Market || '').trim();
-                const normalizedBreakMarket = breakMarket && COUNTRY_TO_MKT[breakMarket] ? COUNTRY_TO_MKT[breakMarket] : breakMarket;
-                return breakMarket === mktName || breakMarket === countryName || normalizedBreakMarket === mktName;
-            });
-
-            const markPoints = [];
-            const eventMap = {};
-
-            breakEvents.forEach(evt => {
-                const rawDate = String(evt.Date || evt.date || '').trim();
-                let eventDate = new Date(rawDate);
-                if (isNaN(eventDate)) eventDate = new Date(rawDate.replace(/\s+/g, ' '));
-                if (isNaN(eventDate)) return;
-
-                const eventYM = `${eventDate.getFullYear()}-${String(eventDate.getMonth() + 1).padStart(2, '0')}`;
-                const idx = points.findIndex(p => {
-                    const pDateRaw = String(p.Date || p.date || '').trim();
-                    if (!pDateRaw) return false;
-                    const pDate = new Date(pDateRaw);
-                    if (isNaN(pDate)) return false;
-                    const pYM = `${pDate.getFullYear()}-${String(pDate.getMonth() + 1).padStart(2, '0')}`;
-                    return pYM === eventYM;
-                });
-
-                if (idx !== -1) {
-                    const pointDate = points[idx].date || points[idx].Date;
-                    const eventParts = Object.entries(evt).filter(([k, v]) => !['market', 'date'].includes(k.toLowerCase()) && v != null && String(v).trim() !== '').map(([k, v]) => `${k}: ${v}`);
-                    const label = eventParts.join(' | ') || 'Break';
-                    if (!eventMap[pointDate]) eventMap[pointDate] = [];
-                    eventMap[pointDate].push(label);
-
-                    markPoints.push({
-                        xAxis: pointDate, yAxis: spotBase[idx], value: spotBase[idx],
-                        symbol: 'diamond', symbolSize: 10,
-                        itemStyle: { color: '#18181b', borderColor: '#fff', borderWidth: 1 }, label: { show: false }
-                    });
-                }
-            });
+            const p10s = spotBase.map((v, i) => (v !== null && !isNaN(v) && isForecast[i]) ? round2(Math.max(0, v * (1 - z * stddev))) : null);
+            const p90s = spotBase.map((v, i) => (v !== null && !isNaN(v) && isForecast[i]) ? round2(v * (1 + z * stddev)) : null);
 
             const actuals = displayValues.map((v, i) => isActual[i] ? v : null);
             const forecasts = displayValues.map((v, i) => isForecast[i] ? v : null);
@@ -1748,131 +1664,27 @@
                 forecasts[lastActualIndex] = actuals[lastActualIndex];
             }
 
-            const tooltipDateMap = {};
-            const tooltipYearEndMap = {};
-            points.forEach((p, i) => {
-                const sv = spotBase[i];
-                const d = new Date(p.date || p.Date);
-                if (!isNaN(d) && sv !== null) {
-                    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-                    if (!(key in tooltipDateMap)) tooltipDateMap[key] = sv;
-                    const yr = d.getFullYear();
-                    if (!tooltipYearEndMap[yr] || d >= tooltipYearEndMap[yr].date)
-                        tooltipYearEndMap[yr] = { date: d, val: sv };
-                }
-            });
-            Object.keys(tooltipYearEndMap).forEach(yr => {
-                tooltipYearEndMap[yr] = tooltipYearEndMap[yr].val;
-            });
-
             const option = {
-                animationDuration: 1200,
+                animationDuration: 800,
                 textStyle: { fontFamily: 'Inter, sans-serif' },
                 tooltip: {
                     trigger: 'axis',
-                    backgroundColor: 'rgba(255, 255, 255, 0.98)', borderColor: '#d4d4d8', borderWidth: 1,
-                    padding: [10, 14], textStyle: { color: '#27272a', fontSize: 12 },
-                    axisPointer: { type: 'line', lineStyle: { color: '#d4d4d8', type: 'dashed' } },
-                    shadowBlur: 8, shadowColor: 'rgba(0,0,0,0.04)',
-                    formatter: (params) => {
-                        const date = params[0].axisValue;
-                        const idx = params[0].dataIndex;
-                        const absVal = spotBase[idx];
-                        const momVal = (() => {
-                            if (idx === 0 || spotBase[idx] == null) return null;
-                            const prev = spotBase[idx - 1];
-                            return prev ? ((spotBase[idx] / prev - 1) * 100) : null;
-                        })();
-                        const yoyVal = (() => {
-                            if (spotBase[idx] == null) return null;
-                            const d = new Date(date);
-                            const key = `${d.getFullYear() - 1}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-                            const base = tooltipDateMap[key];
-                            return base ? ((spotBase[idx] / base - 1) * 100) : null;
-                        })();
-                        const ytdVal = (() => {
-                            if (spotBase[idx] == null) return null;
-                            const d = new Date(date);
-                            const prevYE = tooltipYearEndMap[d.getFullYear() - 1];
-                            return prevYE ? ((spotBase[idx] / prevYE - 1) * 100) : null;
-                        })();
-
-                        const fmtPct = v => v == null ? '-' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
-                        const fmtAbs = v => v == null ? '-' : v.toLocaleString('en-US', { minimumFractionDigits: 2 });
-                        const pctColor = v => v == null ? '#71717a' : v > 0 ? 'rgb(238,0,51)' : v < 0 ? '#71717a' : '#71717a';
-
-                        let html = `<div style="font-weight:700;margin-bottom:6px;border-bottom:1px solid #e4e4e7;padding-bottom:4px;color:#09090b">${date}</div>`;
-                        params.forEach(p => {
-                            if (['P10', 'P90', 'Khoảng dự báo', 'Kế hoạch'].includes(p.seriesName)) return;
-                            const val = p.value != null ? (mode !== 'abs' ? p.value.toFixed(2) + '%' : fmtAbs(p.value)) : '-';
-                            html += `<div style="display:flex;justify-content:space-between;gap:20px;margin-bottom:3px">
-                                <span style="display:flex;align-items:center;gap:6px">
-                                    <span style="width:8px;height:8px;border-radius:50%;background:${p.color}"></span>
-                                    <span style="color:#71717a">${p.seriesName}</span>
-                                </span>
-                                <span style="font-weight:700;color:#09090b">${val}</span>
-                            </div>`;
-                        });
-
-                        html += `<div style="margin-top:8px;padding:6px 8px;background:#f4f4f5;border-radius:8px;border:1px solid #e4e4e7;font-size:11px">`;
-                        html += `<div style="display:grid;grid-template-columns:auto 1fr;gap:2px 14px">`;
-                        html += `<span style="color:#a1a1aa;font-weight:600">Spot gốc</span><span style="font-weight:700;color:#09090b;text-align:right">${fmtAbs(absVal)}</span>`;
-                        html += `<span style="color:#a1a1aa;font-weight:600">MoM</span><span style="font-weight:700;color:${pctColor(momVal)};text-align:right">${fmtPct(momVal)}</span>`;
-                        html += `<span style="color:#a1a1aa;font-weight:600">YoY</span><span style="font-weight:700;color:${pctColor(yoyVal)};text-align:right">${fmtPct(yoyVal)}</span>`;
-                        html += `<span style="color:#a1a1aa;font-weight:600">YTD</span><span style="font-weight:700;color:${pctColor(ytdVal)};text-align:right">${fmtPct(ytdVal)}</span>`;
-                        html += `</div></div>`;
-
-                        if (mode === 'abs' && p10s[idx] != null && p90s[idx] != null) {
-                            html += `<div style="margin-top:6px;padding:5px;background:#fafafa;border-radius:6px;border:1px solid #e4e4e7">
-                                <div style="color:#3f3f46;font-size:10px;font-weight:700">BIÊN ĐỘ TIN CẬY (80%)</div>
-                                <div style="font-weight:700;color:#09090b">${p10s[idx].toLocaleString()} — ${p90s[idx].toLocaleString()}</div>
-                            </div>`;
-                        }
-
-                        if (mode === 'abs' && planValues[idx] != null && absVal != null) {
-                            const planVal = planValues[idx];
-                            const deltaPct = planVal !== 0 ? ((absVal / planVal - 1) * 100) : null;
-                            html += `<div style="margin-top:6px;padding:5px;background:#fafafa;border-radius:6px;border:1px solid #e4e4e7">
-                                <div style="display:flex;justify-content:space-between;gap:20px">
-                                    <span style="color:#52525b;font-size:10px;font-weight:700">KẾ HOẠCH</span>
-                                    <span style="font-weight:700;color:#18181b">${fmtAbs(planVal)}</span>
-                                </div>
-                                <div style="display:flex;justify-content:space-between;gap:20px;margin-top:2px">
-                                    <span style="color:#52525b;font-size:10px;font-weight:700">SO VỚI KH</span>
-                                    <span style="font-weight:700;color:${pctColor(deltaPct)}">${fmtPct(deltaPct)}</span>
-                                </div>
-                            </div>`;
-                        }
-                        return html;
-                    }
+                    backgroundColor: 'rgba(255, 255, 255, 0.98)',
+                    borderColor: '#d4d4d8',
+                    borderWidth: 1,
+                    textStyle: { color: '#27272a', fontSize: 12 }
                 },
                 legend: {
-                    data: hasPlan ? ['Thực tế', 'Dự báo', 'Kế hoạch', 'Khoảng dự báo'] : ['Thực tế', 'Dự báo', 'Khoảng dự báo'], icon: 'circle',
-                    itemGap: 20, top: 10, right: '3%', textStyle: { color: '#52525b', fontWeight: 500 }
+                    data: hasPlan ? ['Thực tế', 'Dự báo', 'Kế hoạch', 'Khoảng dự báo'] : ['Thực tế', 'Dự báo', 'Khoảng dự báo'],
+                    icon: 'circle', top: 4, right: 10, textStyle: { color: '#52525b', fontSize: 11 }
                 },
-                grid: { top: 55, left: '2%', right: '2%', bottom: 40, containLabel: true },
+                grid: { top: 38, left: 8, right: 12, bottom: 26, containLabel: true },
                 xAxis: { type: 'category', data: dates, boundaryGap: false, axisLine: { lineStyle: { color: '#d4d4d8' } }, axisLabel: { color: '#a1a1aa', fontSize: 10 } },
                 yAxis: { type: 'value', scale: true, splitLine: { lineStyle: { color: '#f4f4f5' } }, axisLabel: { color: '#a1a1aa', fontSize: 10, formatter: mode !== 'abs' ? v => v.toFixed(1) + '%' : v => v.toLocaleString() } },
                 series: [
-                    {
-                        name: 'Thực tế', type: 'line', data: actuals, smooth: 0.35,
-                        itemStyle: { color: '#a1a1aa' }, lineStyle: { width: 2, color: '#a1a1aa' },
-                        connectNulls: true, showSymbol: false,
-                        areaStyle: {
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                                { offset: 0, color: 'rgba(161, 161, 170, 0.08)' }, { offset: 1, color: 'rgba(161, 161, 170, 0)' }
-                            ])
-                        }, markPoint: { data: markPoints }
-                    },
-                    {
-                        name: 'Dự báo', type: 'line', data: forecasts, smooth: 0.35,
-                        lineStyle: { width: 2.5, type: 'dashed', color: 'rgb(238,0,51)' }, itemStyle: { color: 'rgb(238,0,51)' }, showSymbol: false
-                    },
-                    {
-                        name: 'Kế hoạch', type: 'line', data: planValues, smooth: 0.15,
-                        lineStyle: { width: 2, type: 'dashed', color: '#71717a' }, itemStyle: { color: '#71717a' },
-                        showSymbol: true, symbol: 'circle', symbolSize: 5, connectNulls: true, z: 3
-                    },
+                    { name: 'Thực tế', type: 'line', data: actuals, smooth: 0.3, itemStyle: { color: '#a1a1aa' }, lineStyle: { width: 2, color: '#a1a1aa' }, connectNulls: true, showSymbol: false },
+                    { name: 'Dự báo', type: 'line', data: forecasts, smooth: 0.3, lineStyle: { width: 2.5, type: 'dashed', color: 'rgb(238,0,51)' }, itemStyle: { color: 'rgb(238,0,51)' }, showSymbol: false },
+                    { name: 'Kế hoạch', type: 'line', data: planValues, smooth: 0.15, lineStyle: { width: 2, type: 'dashed', color: '#71717a' }, itemStyle: { color: '#71717a' }, showSymbol: false, connectNulls: true },
                     { name: 'P10', type: 'line', data: mode === 'abs' ? p10s : p10s.map(() => null), stack: 'ci', lineStyle: { opacity: 0 }, symbol: 'none' },
                     {
                         name: 'Khoảng dự báo', type: 'line',
