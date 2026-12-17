@@ -317,6 +317,7 @@
                         <input id="conv-amount" type="text" inputmode="decimal" value="1,000"
                             class="w-full px-2.5 py-1.5 text-xs font-bold text-black bg-zinc-50 border border-zinc-200 rounded-lg focus:outline-none focus:border-black transition-colors"
                             placeholder="Nhập số tiền...">
+                        <div id="conv-amount-words" class="mt-1 text-[9px] leading-3 font-medium text-zinc-500 break-words">-</div>
                     </div>
 
                     <div class="grid grid-cols-[1fr_auto_1fr] gap-1.5 items-end">
@@ -350,6 +351,7 @@
                             <span id="conv-latest-date">-</span>
                         </div>
                         <div id="conv-latest-result" class="text-base font-extrabold text-black mt-0.5 truncate">-</div>
+                        <div id="conv-latest-words" class="text-[9px] leading-3 font-medium text-zinc-500 break-words">-</div>
                         <div id="conv-latest-rate" class="text-[10px] font-medium text-zinc-500">1 - = - -</div>
                     </div>
 
@@ -565,6 +567,68 @@
             return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
+        function formatVietnameseAmountInWords(value, currency) {
+            if (!Number.isFinite(value)) return '-';
+
+            const digitWords = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+            const scales = ['', 'nghìn', 'triệu', 'tỷ', 'nghìn tỷ', 'triệu tỷ', 'tỷ tỷ'];
+            const formatted = formatSmartNumber(value).replace(/,/g, '');
+            const [integerPart, fractionPart = ''] = formatted.split('.');
+            const isNegative = integerPart.startsWith('-');
+            const integerDigits = isNegative ? integerPart.slice(1) : integerPart;
+            const groups = [];
+
+            for (let end = integerDigits.length; end > 0; end -= 3) {
+                groups.push(Number(integerDigits.slice(Math.max(0, end - 3), end)));
+            }
+
+            if (groups.length > scales.length) return '-';
+            let highestGroup = groups.length - 1;
+            while (highestGroup >= 0 && groups[highestGroup] === 0) highestGroup--;
+
+            const words = [];
+            if (isNegative) words.push('âm');
+            if (highestGroup < 0) words.push('không');
+            for (let index = groups.length - 1; index >= 0; index--) {
+                const group = groups[index];
+                if (!group) continue;
+
+                const hundreds = Math.floor(group / 100);
+                const tens = Math.floor(group / 10) % 10;
+                const units = group % 10;
+                const groupWords = [];
+
+                if (hundreds) groupWords.push(digitWords[hundreds], 'trăm');
+                else if (index < highestGroup) groupWords.push('không', 'trăm');
+
+                if (tens > 1) {
+                    groupWords.push(digitWords[tens], 'mươi');
+                    if (units === 1) groupWords.push('mốt');
+                    else if (units === 4) groupWords.push('tư');
+                    else if (units === 5) groupWords.push('lăm');
+                    else if (units) groupWords.push(digitWords[units]);
+                } else if (tens === 1) {
+                    groupWords.push('mười');
+                    if (units === 5) groupWords.push('lăm');
+                    else if (units) groupWords.push(digitWords[units]);
+                } else if (units) {
+                    if (hundreds || index < highestGroup) groupWords.push('lẻ');
+                    groupWords.push(digitWords[units]);
+                }
+
+                words.push(groupWords.join(' '));
+                if (scales[index]) words.push(scales[index]);
+            }
+
+            const significantFraction = fractionPart.replace(/0+$/, '');
+            if (significantFraction) {
+                words.push('phẩy', ...Array.from(significantFraction, digit => digitWords[Number(digit)]));
+            }
+
+            const amountWords = words.join(' ');
+            return `${amountWords.charAt(0).toUpperCase()}${amountWords.slice(1)} ${currency}`;
+        }
+
         function updateCrossConverter() {
             const tbody = document.getElementById('conv-table-body');
             const amountEl = document.getElementById('conv-amount');
@@ -572,6 +636,7 @@
             const toEl = document.getElementById('conv-to');
             const latestDateEl = document.getElementById('conv-latest-date');
             const latestResultEl = document.getElementById('conv-latest-result');
+            const latestWordsEl = document.getElementById('conv-latest-words');
             const latestRateEl = document.getElementById('conv-latest-rate');
 
             if (!tbody || !fromEl || !toEl || !amountEl) return;
@@ -579,6 +644,13 @@
             const amount = parseFloat(amountEl.value.replace(/,/g, ''));
             const from = fromEl.value;
             const to = toEl.value;
+            const amountWordsEl = document.getElementById('conv-amount-words');
+
+            if (amountWordsEl) {
+                amountWordsEl.textContent = isNaN(amount) || !from
+                    ? '-'
+                    : `Bằng chữ: ${formatVietnameseAmountInWords(amount, from)}`;
+            }
 
             if (!from || !to) return;
 
@@ -629,10 +701,12 @@
             if (latestActual) {
                 latestDateEl.textContent = latestActual.date;
                 latestResultEl.textContent = isNaN(amount) ? '-' : `${formatSmartNumber(latestActual.converted)} ${to}`;
+                latestWordsEl.textContent = isNaN(amount) ? '-' : `Bằng chữ: ${formatVietnameseAmountInWords(latestActual.converted, to)}`;
                 latestRateEl.textContent = `1 ${from} = ${formatSmartNumber(latestActual.crossRate)} ${to}`;
             } else {
                 latestDateEl.textContent = '-';
                 latestResultEl.textContent = '-';
+                latestWordsEl.textContent = '-';
                 latestRateEl.textContent = `Không có dữ liệu khớp ngày`;
             }
 
