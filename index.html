@@ -196,7 +196,7 @@
             </section>
 
             <!-- CROSS-RATE CONVERTER -->
-            <aside class="w-full shrink-0 lg:absolute lg:right-0 lg:top-0 lg:w-[360px]">
+            <aside id="right-sidebar" class="w-full shrink-0 lg:absolute lg:right-0 lg:top-0 lg:w-[360px]">
                 <div class="card overflow-hidden flex flex-col max-h-[calc(100vh-1.5rem)]">
                     <!-- Header -->
                     <div class="px-3.5 py-0.5 border-b border-zinc-100 bg-zinc-50/70">
@@ -209,10 +209,10 @@
                                 <span class="text-[10px] leading-[10px] font-bold uppercase tracking-wider px-1.5 py-0 rounded bg-white border border-zinc-200 text-zinc-500">
                                     Cross-FX
                                 </span>
-                                <button id="conv-toggle-list" type="button" aria-expanded="true" aria-controls="conv-timeline"
-                                    title="Thu gọn danh sách"
+                                <button id="conv-toggle-list" type="button" aria-expanded="false" aria-controls="conv-timeline"
+                                    title="Mở bảng lịch sử"
                                     class="text-[9px] font-bold text-zinc-500 hover:text-black whitespace-nowrap">
-                                    Thu gọn
+                                    Mở bảng
                                 </button>
                             </div>
                         </div>
@@ -266,14 +266,14 @@
 
                         <!-- Filter Tabs -->
                         <div class="flex bg-zinc-100 p-0.5 rounded-lg border border-zinc-200 text-[10px] font-semibold">
-                            <button data-filter="all" class="conv-filter-btn flex-1 py-1 rounded-md bg-white text-black shadow-2xs font-bold transition-all">Tất cả</button>
+                            <button data-filter="all" class="conv-filter-btn flex-1 py-1 rounded-md bg-white text-black shadow-2xs font-bold transition-all">Xem lịch sử</button>
                             <button data-filter="actual" class="conv-filter-btn flex-1 py-1 rounded-md text-zinc-500 hover:text-black transition-all">Thực tế</button>
                             <button data-filter="forecast" class="conv-filter-btn flex-1 py-1 rounded-md text-zinc-500 hover:text-black transition-all">Dự báo</button>
                         </div>
                     </div>
 
                     <!-- Timeline List -->
-                    <div id="conv-timeline" class="flex-1 min-h-0 max-h-[384px] overflow-y-auto bg-white">
+                    <div id="conv-timeline" hidden class="flex-1 min-h-0 max-h-[384px] overflow-y-auto bg-white">
                         <table class="w-full text-left border-collapse text-xs">
                             <thead class="table-header sticky top-0 z-10">
                                 <tr class="h-6">
@@ -291,6 +291,19 @@
                         </table>
                     </div>
                 </div>
+
+                <!-- World Market Events -->
+                <section class="card overflow-hidden mt-4">
+                    <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
+                            </path>
+                        </svg>
+                        <h3 class="text-sm font-bold text-zinc-800">Sự kiện kinh tế & Tác động dòng tiền thế giới</h3>
+                    </div>
+                    <div id="world-news" class="p-3 divide-y divide-zinc-100 overflow-y-auto max-h-[840px] bg-white"></div>
+                </section>
             </aside>
             </div>
 
@@ -320,19 +333,6 @@
                 <div id="briefs-container" class="grid grid-cols-1 gap-4"></div>
             </section>
 
-            <!-- World Market Events -->
-            <section class="card overflow-hidden">
-                <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70 flex items-center gap-2">
-                    <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9">
-                        </path>
-                    </svg>
-                    <h3 class="text-sm font-bold text-zinc-800">Sự kiện kinh tế & Tác động dòng tiền thế giới</h3>
-                </div>
-                <div id="world-news" class="p-4 divide-y divide-zinc-100 overflow-y-auto max-h-[420px] bg-white"></div>
-            </section>
-
             <!-- Scorecard Verification -->
             <section class="card overflow-hidden">
                 <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70">
@@ -355,7 +355,7 @@
             </section>
 
             <!-- Expert Reference -->
-            <section class="card overflow-hidden">
+            <section id="expert-reference" class="card overflow-hidden">
                 <div class="px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/70">
                     <h2 class="text-sm font-bold text-zinc-800">Tham chiếu dữ liệu vĩ mô chuyên gia</h2>
                 </div>
@@ -403,6 +403,7 @@
         };
         let chartModes = {};
         let convFilterMode = 'all';
+        let convActiveHistoryFilter = null;
 
         function downloadForecastsXlsx() {
             const headers = ['date', 'spot_base', 'data_type', 'market'];
@@ -454,7 +455,25 @@
             const btnDownload = document.getElementById('btn-download-forecasts');
             if (btnDownload) btnDownload.addEventListener('click', downloadForecastsXlsx);
             setupConverterEvents();
+            syncWorldNewsHeight();
+            window.addEventListener('resize', syncWorldNewsHeight);
         });
+
+        function syncWorldNewsHeight() {
+            const worldNews = document.getElementById('world-news');
+            const expertReference = document.getElementById('expert-reference');
+            if (!worldNews || !expertReference) return;
+
+            if (window.innerWidth < 1024) {
+                worldNews.style.maxHeight = '840px';
+                return;
+            }
+
+            const newsRect = worldNews.getBoundingClientRect();
+            const expertRect = expertReference.getBoundingClientRect();
+            const availableHeight = expertRect.top - newsRect.top - 16;
+            worldNews.style.maxHeight = `${Math.max(420, availableHeight)}px`;
+        }
 
         function setupConverterEvents() {
             const amountEl = document.getElementById('conv-amount');
@@ -475,8 +494,8 @@
                     const isExpanded = toggleListEl.getAttribute('aria-expanded') === 'true';
                     timelineEl.hidden = isExpanded;
                     toggleListEl.setAttribute('aria-expanded', String(!isExpanded));
-                    toggleListEl.textContent = isExpanded ? '15 dòng' : 'Thu gọn';
-                    toggleListEl.title = isExpanded ? 'Khôi phục mặc định: 15 dòng' : 'Thu gọn danh sách';
+                    toggleListEl.textContent = isExpanded ? 'Mở bảng' : 'Thu gọn';
+                    toggleListEl.title = isExpanded ? 'Mở bảng lịch sử' : 'Thu gọn danh sách';
                 });
             }
             if (fromEl) fromEl.addEventListener('change', updateCrossConverter);
@@ -492,12 +511,32 @@
 
             document.querySelectorAll('.conv-filter-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    convFilterMode = btn.dataset.filter;
+                    const filter = btn.dataset.filter;
+                    const isExpanded = toggleListEl && toggleListEl.getAttribute('aria-expanded') === 'true';
+
+                    if (isExpanded && convActiveHistoryFilter === filter) {
+                        timelineEl.hidden = true;
+                        toggleListEl.setAttribute('aria-expanded', 'false');
+                        toggleListEl.textContent = 'Mở bảng';
+                        toggleListEl.title = 'Mở bảng lịch sử';
+                        return;
+                    }
+
+                    convFilterMode = filter;
+                    convActiveHistoryFilter = filter;
                     document.querySelectorAll('.conv-filter-btn').forEach(b => {
                         b.className = b === btn
                             ? 'conv-filter-btn flex-1 py-1 rounded-md bg-white text-black shadow-2xs font-bold transition-all'
                             : 'conv-filter-btn flex-1 py-1 rounded-md text-zinc-500 hover:text-black transition-all';
                     });
+                    if (timelineEl) {
+                        timelineEl.hidden = false;
+                    }
+                    if (toggleListEl) {
+                        toggleListEl.setAttribute('aria-expanded', 'true');
+                        toggleListEl.textContent = 'Thu gọn';
+                        toggleListEl.title = 'Thu gọn danh sách';
+                    }
                     updateCrossConverter();
                 });
             });
@@ -1468,6 +1507,8 @@
             }
 
             initComparisonChart();
+            setTimeout(syncWorldNewsHeight, 0);
+            setTimeout(syncWorldNewsHeight, 250);
         }
 
         let comparisonChart;
